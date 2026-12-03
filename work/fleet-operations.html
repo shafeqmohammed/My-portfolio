@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Satellite connectivity and fleet operations · Case study</title>
-<meta name="description" content="Designing terminal states, alerts, fleet maps and history around the decisions operators actually make.">
+<title>Connectivity Module: priorities from evidence, and a multi-provider model · Case study</title>
+<meta name="description" content="I used real usage data to find where the Connectivity Module was failing customers, and extended it from a single-provider product to one that supports more providers, drones and satellite constellations.">
 <meta name="theme-color" content="#05070c">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Satellite connectivity and fleet operations · Case study">
-<meta property="og:description" content="Designing terminal states, alerts, fleet maps and history around the decisions operators actually make.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Connectivity Module: priorities from evidence, and a multi-provider model · Case study">
+<meta property="og:description" content="I used real usage data to find where the Connectivity Module was failing customers, and extended it from a single-provider product to one that supports more providers, drones and satellite constellations.">
 <meta property="og:image" content="../assets/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -30,11 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 .gl{background:rgba(26,29,37,0.55);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),inset 0 0 0 1px rgba(255,255,255,0.10),0 24px 48px -28px rgba(0,0,0,0.55)}
 .bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap}
 .ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
-.ip{color:#8cbff2;background:rgba(140,191,242,0.12);box-shadow:inset 0 0 0 1px rgba(140,191,242,0.45)}
-.wn{color:#f5c96a;background:rgba(245,201,106,0.12);box-shadow:inset 0 0 0 1px rgba(245,201,106,0.45)}
-.er{color:#ff8f8f;background:rgba(255,143,143,0.12);box-shadow:inset 0 0 0 1px rgba(255,143,143,0.45)}
 .nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
-.dot{width:8px;height:8px;border-radius:9999px;display:inline-block;flex:none}
 .d{font-size:64px;line-height:64px;font-weight:600;letter-spacing:-0.04em}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .body{display:grid;grid-template-columns:220px minmax(0,720px);gap:96px;align-items:start}
@@ -47,15 +43,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 .dec{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:28px 0}
 .dec h3{margin:0 0 8px;font-size:20px;line-height:26px;font-weight:500;letter-spacing:-0.02em}
 .dec p{margin:0 0 12px;font-size:15px;line-height:24px;color:#a9afbc}
-.tr{display:grid;grid-template-columns:140px minmax(0,1fr) 180px;gap:16px;padding:14px 20px;align-items:center;font-size:14px;line-height:22px}
 .c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ph{color:#f5c96a}
-.map{position:relative;height:100%;min-height:340px;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0 1px,transparent 1px 40px),#0c0f16;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.pin{position:absolute;width:10px;height:10px;border-radius:9999px}
-@media (max-width:900px){.w{padding:0 16px}.d{font-size:44px;line-height:48px}.meta,.c2,.c3{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);gap:32px}.toc{display:none}.tr{grid-template-columns:minmax(0,1fr)}}
+.team{display:grid;grid-template-columns:repeat(10,28px);gap:14px}
+.p{width:28px;height:28px;border-radius:9999px;background:rgba(255,255,255,0.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
+.p.d1{background:rgba(75,141,255,0.30);box-shadow:inset 0 0 0 1px #4b8dff}
+@media (max-width:900px){.w{padding:0 16px}.d{font-size:44px;line-height:48px}.meta,.c2{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);gap:32px}.toc{display:none}.team{grid-template-columns:repeat(7,28px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.gl{background:#14171d;backdrop-filter:none}}
+
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:14px;line-height:22px}
+.tbl th{text-align:left;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc;font-weight:500;padding:0 16px 12px 0}
+.tbl td{padding:14px 16px 14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);vertical-align:top;color:#c9cdd6}
+.tbl td:first-child{color:#f2f3f5}
+.sec ul{margin:0;padding:0;list-style:none}
+.ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
+.ip{color:#8cbff2;background:rgba(140,191,242,0.12);box-shadow:inset 0 0 0 1px rgba(140,191,242,0.45)}
+.wn{color:#f5c96a;background:rgba(245,201,106,0.12);box-shadow:inset 0 0 0 1px rgba(245,201,106,0.45)}
+.er{color:#ff8f8f;background:rgba(255,143,143,0.12);box-shadow:inset 0 0 0 1px rgba(255,143,143,0.45)}
+.nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
+.photo{margin:0 0 96px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.photo img{width:100%;display:block}
+@media (max-width:900px){.tbl{font-size:13px}}
 </style>
 <script src="../assets/js/main.js" defer></script>
 </head>
@@ -74,34 +83,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 </header>
 
 <section class="w" style="padding-top: 64px">
-<nav aria-label="Breadcrumb" class="m" style="display: flex; gap: 8px; margin-bottom: 48px"><a href="../work.html" style="color: #a9afbc">Work</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #f2f3f5">Fleet operations</span></nav>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px"><span class="k">Case study 03 · Armada.ai</span><span class="bd nt">[Status]</span></div>
-<h1 class="d" style="margin: 0; max-width: 960px">Satellite connectivity and fleet operations</h1>
-<p style="margin: 24px 0 0; max-width: 760px; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.025em; color: #a9afbc">Designing terminal states, alerts, fleet maps and history around the decisions operators actually make.</p>
+<nav aria-label="Breadcrumb" class="m" style="display: flex; gap: 8px; margin-bottom: 48px"><a href="../work.html" style="color: #a9afbc">Work</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #f2f3f5">Connectivity Module</span></nav>
+<div class="k" style="margin-bottom: 24px">Case study 03 · Armada · Satellite connectivity</div>
+<h1 class="d" style="margin: 0; max-width: 960px">Connectivity Module: priorities from evidence, and a multi-provider model</h1>
+<p style="margin: 24px 0 0; max-width: 760px; font-size: 22px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; color: #a9afbc">I used real usage data to find where the Connectivity Module was failing customers, and extended it from a single-provider product to one that supports more providers, drones and satellite constellations.</p>
 
 <div class="meta hr" style="margin-top: 64px; padding-top: 24px">
-<div><div class="k" style="margin-bottom: 8px">Role</div><div style="font-size: 14px; line-height: 22px">UX Lead · <span class="ph">[confirm scope]</span></div></div>
-<div><div class="k" style="margin-bottom: 8px">Company</div><div style="font-size: 14px; line-height: 22px">Armada.ai</div></div>
-<div><div class="k" style="margin-bottom: 8px">Timeline</div><div style="font-size: 14px; line-height: 22px" class="ph">[Start – end]</div></div>
-<div><div class="k" style="margin-bottom: 8px">Focus</div><div style="font-size: 14px; line-height: 22px">Operational UX + data-informed decisions</div></div>
+<div><div class="k" style="margin-bottom: 8px">Role</div><div style="font-size: 14px; line-height: 22px">UX Lead</div></div>
+<div><div class="k" style="margin-bottom: 8px">Company</div><div style="font-size: 14px; line-height: 22px">Armada</div></div>
+<div><div class="k" style="margin-bottom: 8px">Timeline</div><div style="font-size: 14px; line-height: 22px">Feb–May 2026</div></div>
+<div><div class="k" style="margin-bottom: 8px">Focus</div><div style="font-size: 14px; line-height: 22px">Data-informed UX + platform extension</div></div>
 </div>
-
 <figure style="margin: 48px 0 0">
-<div class="st" style="height: 600px; display: flex; align-items: center; justify-content: center; padding: 48px; box-sizing: border-box">
-<div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; width: 100%; max-width: 940px; height: 100%">
-<div class="map" aria-hidden="true" style="background: #05070c">
-<img loading="lazy" decoding="async" src="../assets/images/case-satellite.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div class="gl" style="position: absolute; left: 16px; bottom: 16px; border-radius: 14px; padding: 10px 14px; display: flex; gap: 14px; font-size: 12px; color: #a9afbc"><span><span class="dot" style="background: #6fdc9c; margin-right: 6px"></span>Online</span><span><span class="dot" style="background: #f5c96a; margin-right: 6px"></span>Degraded</span><span><span class="dot" style="background: #ff8f8f; margin-right: 6px"></span>Offline</span><span><span class="dot" style="background: #a9afbc; margin-right: 6px"></span>Unknown</span></div>
+<div class="st" style="min-height: 520px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+<img loading="lazy" decoding="async" src="../assets/images/case-satellite.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55">
+<div class="gl" style="position: relative; flex: 1 1 320px; max-width: 420px; border-radius: 20px; padding: 24px; box-sizing: border-box"><div class="k" style="margin-bottom: 16px">Activate terminal</div><div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><span class="m" style="width: 22px; color: #6fdc9c">01</span><span style="color: #f2f3f5">Provider</span></div><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><span class="m" style="width: 22px; color: #6fdc9c">02</span><span style="color: #f2f3f5">Subscription</span></div><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><span class="m" style="width: 22px; color: #8ab4ff">03</span><span style="color: #f2f3f5">Hardware</span></div><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><span class="m" style="width: 22px; color: #a9afbc">04</span><span style="color: #a9afbc">Notes and groups</span></div><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><span class="m" style="width: 22px; color: #a9afbc">05</span><span style="color: #a9afbc">Review</span></div></div><div class="hr" style="margin-top: 16px; padding-top: 14px; font-size: 13px; color: #a9afbc">Live status and time estimate at every step</div></div>
 </div>
-<div class="gl" style="border-radius: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<div class="k">Needs attention · 2</div>
-<div style="padding: 14px; border-radius: 14px; background: rgba(255,143,143,0.08); box-shadow: inset 0 0 0 1px rgba(255,143,143,0.30)"><div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 500"><span>Terminal 0418</span><span class="bd er">Offline</span></div><div class="m" style="margin-top: 6px">No signal for 14 min · 1 service line affected</div></div>
-<div style="padding: 14px; border-radius: 14px; background: rgba(245,201,106,0.06); box-shadow: inset 0 0 0 1px rgba(245,201,106,0.30)"><div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 500"><span>Terminal 0231</span><span class="bd wn">Degraded</span></div><div class="m" style="margin-top: 6px">Latency above threshold since 09:40</div></div>
-<div class="hr" style="margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; font-size: 13px; color: #a9afbc"><span>46 online · 1 unknown</span><span style="color: #8ab4ff">View history</span></div>
-</div>
-</div>
-</div>
-<figcaption class="m" style="margin-top: 12px">Illustrative recreation with invented terminal IDs — not production UI or real fleet data.</figcaption>
+<figcaption class="m" style="margin-top: 12px">Illustrative recreation of the concepts, not production UI.</figcaption>
 </figure>
 </section>
 
@@ -109,102 +107,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 <div class="body">
 <nav aria-label="On this page" class="toc">
 <span class="k" style="margin-bottom: 12px">On this page</span>
-<a href="#overview">Overview</a><a href="#problem">The problem</a><a href="#role">My role</a><a href="#difficult">What made it difficult</a><a href="#decisions">Key decisions</a><a href="#states">Connectivity states</a><a href="#telemetry">Telemetry-informed UX</a><a href="#outcome">Outcome</a><a href="#next">What I’d improve next</a>
+<a href="#challenge">The challenge</a><a href="#role">My role</a><a href="#decisions">Key decisions</a><a href="#solved">How I solved it</a><a href="#impact">Impact</a>
 </nav>
 <article>
 
-<section id="overview" class="sec hr">
-<span class="k">01 — Overview</span>
-<h2>Connectivity you can act on</h2>
-<p>Armada’s operators monitor satellite-connected terminals across a distributed fleet of remote sites and assets. Connectivity changes constantly. Most changes need no action; a few need it immediately.</p>
-<p>The work focused on how operators interpret terminal states, connectivity, alerts, service lines, map density and historical views — so the interface helps them decide, not just observe.</p>
-</section>
-
-<section id="problem" class="sec hr">
-<span class="k">02 — The problem</span>
-<h2>Plenty of data, not enough decisions</h2>
-<p>Operational products easily become walls of telemetry: every metric charted, every change an alert, a map that looks impressive but hides what matters. Operators are left asking the same questions over and over:</p>
-<div class="li hr"><span class="m">?</span><span style="color: #f2f3f5">Is this terminal actually down, or is it a temporary dip?</span></div>
-<div class="li hr"><span class="m">?</span><span style="color: #f2f3f5">Which of these alerts needs me right now?</span></div>
-<div class="li hr"><span class="m">?</span><span style="color: #f2f3f5">What happened before this, and has it happened before?</span></div>
-<p class="ph" style="margin-top: 20px">[Add evidence — operator interviews, alert volumes, support patterns.]</p>
-</section>
-
-<section id="role" class="sec hr">
-<span class="k">03 — My role</span>
-<h2>What I owned</h2>
-<div class="gl" style="border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div class="li" style="padding: 0"><span class="m">→</span><span class="ph">[Your ownership — e.g. state model, alert UX, fleet map and history views]</span></div>
-<div class="li" style="padding: 0"><span class="m">→</span><span class="ph">[Partners — network operations, product, engineering, data]</span></div>
-<div class="li" style="padding: 0"><span class="m">→</span><span class="ph">[What others owned]</span></div>
-</div>
-</section>
-
-<section id="difficult" class="sec hr">
-<span class="k">04 — What made it difficult</span>
-<h2>Constraints</h2>
-<div class="li hr"><span class="m">01</span><span><span style="color: #f2f3f5">Noisy, delayed signals.</span> Telemetry from remote terminals can be late or missing, so “unknown” is a real state, not an error.</span></div>
-<div class="li hr"><span class="m">02</span><span><span style="color: #f2f3f5">Map density.</span> Clustered assets make individual problems easy to miss on a map.</span></div>
-<div class="li hr"><span class="m">03</span><span><span style="color: #f2f3f5">Alert fatigue.</span> One outage can cascade into many notifications.</span></div>
-<div class="li hr"><span class="m">04</span><span><span style="color: #f2f3f5">Operational risk.</span> A misread state can mean a missed outage at a remote site.</span></div>
-</section>
-
-<section id="decisions" class="sec hr">
-<span class="k">05 — Key decisions</span>
-<h2>Four decisions that made operations clearer</h2>
-<div class="dec hr"><span class="m" style="color: #4b8dff">01</span><div><h3>A small, strict state vocabulary</h3><p>Online, degraded, offline and unknown — each with a written definition, colour, icon and label, so state is never communicated by colour alone.</p><p class="m">Trade-off: fine-grained network conditions move into the detail view.</p></div></div>
-<div class="dec hr"><span class="m" style="color: #4b8dff">02</span><div><h3>Rank alerts by impact, group by cause</h3><p>Alerts are ordered by affected service lines and duration, and related alerts collapse under their likely cause, so one event reads as one event.</p><p class="m">Trade-off: grouping logic must be transparent and easy to expand.</p></div></div>
-<div class="dec hr"><span class="m" style="color: #4b8dff">03</span><div><h3>Map and list are one view</h3><p>The fleet map and the terminal list share filters and selection. Dense clusters summarise their worst state, so a problem never hides inside a cluster.</p><p class="m">Trade-off: summarising clusters by worst state can look alarming; counts sit beside it.</p></div></div>
-<div class="dec hr" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.10)"><span class="m" style="color: #4b8dff">04</span><div><h3>History that explains the present</h3><p>Each terminal shows the recent signal history that explains its current state, with past incidents marked — instead of every available metric.</p><p class="m">Trade-off: power users still need a route to full telemetry.</p></div></div>
-<p class="ph" style="margin-top: 24px">[Confirm each decision, the alternatives considered and your influence on the direction.]</p>
-</section>
-
-<section id="states" class="sec hr">
-<span class="k">06 — Connectivity states</span>
-<h2>Definitions operators can rely on</h2>
-<div class="gl" style="border-radius: 20px; overflow: hidden">
-<div class="tr" style="background: rgba(255,255,255,0.04)"><span class="k">State</span><span class="k">Definition</span><span class="k">Operator action</span></div>
-<div class="tr hr"><span class="bd ok" style="justify-self: start">Online</span><span style="color: #a9afbc">Connected and within expected performance</span><span>None</span></div>
-<div class="tr hr"><span class="bd wn" style="justify-self: start">Degraded</span><span style="color: #a9afbc">Connected but outside a performance threshold</span><span>Watch or investigate</span></div>
-<div class="tr hr"><span class="bd er" style="justify-self: start">Offline</span><span style="color: #a9afbc">No connection beyond a set duration</span><span>Respond</span></div>
-<div class="tr hr"><span class="bd nt" style="justify-self: start">Unknown</span><span style="color: #a9afbc">No recent telemetry to judge state</span><span>Check data source</span></div>
-</div>
-<p class="m" style="margin-top: 12px">Illustrative — align thresholds and names with the shipped product.</p>
-</section>
-
-<section id="telemetry" class="sec hr">
-<span class="k">07 — Telemetry-informed UX</span>
-<h2>Using product data to improve the experience</h2>
-<p>Usage and operational telemetry can show where the interface itself creates work: views operators revisit repeatedly, alerts that are routinely dismissed, filters that are always applied.</p>
-<p class="ph">[Where applicable, describe how telemetry or Datadog data informed specific UX improvements — what you saw, what you changed, what happened next.]</p>
-</section>
-
-<section id="outcome" class="sec hr">
-<span class="k">08 — Outcome</span>
-<h2>What changed</h2>
-<div class="c2">
-<div class="gl" style="border-radius: 20px; padding: 24px"><span class="bd ok">Delivered</span><p class="ph" style="margin: 16px 0 0; font-size: 15px; line-height: 24px">[What shipped]</p></div>
-<div class="gl" style="border-radius: 20px; padding: 24px"><span class="bd nt">Not yet measured</span><p class="ph" style="margin: 16px 0 0; font-size: 15px; line-height: 24px">[Impact still to be verified]</p></div>
-</div>
-<div class="c3" style="margin-top: 16px">
-<div class="gl" style="border-radius: 20px; padding: 24px"><div class="ph" style="font-size: 52px; line-height: 56px; font-weight: 500; letter-spacing: -0.04em">[—]</div><div style="font-size: 13px; font-weight: 500; margin-top: 8px">[Verified metric]</div><div class="m" style="margin-top: 4px">[Source and period]</div></div>
-<div class="gl" style="border-radius: 20px; padding: 24px"><div class="ph" style="font-size: 52px; line-height: 56px; font-weight: 500; letter-spacing: -0.04em">[—]</div><div style="font-size: 13px; font-weight: 500; margin-top: 8px">[Verified metric]</div><div class="m" style="margin-top: 4px">[Source and period]</div></div>
-<div class="gl" style="border-radius: 20px; padding: 24px"><div class="ph" style="font-size: 52px; line-height: 56px; font-weight: 500; letter-spacing: -0.04em">[—]</div><div style="font-size: 13px; font-weight: 500; margin-top: 8px">[Verified metric]</div><div class="m" style="margin-top: 4px">[Source and period]</div></div>
-</div>
-</section>
-
-<section id="next" class="sec hr" style="margin-bottom: 0">
-<span class="k">09 — What I’d improve next</span>
-<h2>Next</h2>
-<p class="ph">[e.g. predictive degradation warnings, shift handover summaries, alert tuning by operators.]</p>
-</section>
+<section id="challenge" class="sec hr"><div class="k">01 · The challenge</div><h2>What made it hard</h2><ul><li class="li hr"><span class="m">→</span><span>The module manages satellite service lines, terminals and routers for Armada’s customers. Its problems were buried in raw analytics exports, so nobody could say what to fix first.</span></li><li class="li hr"><span class="m">→</span><span>Armada was adding a second satellite provider, so the module had to grow from one provider’s model to many.</span></li><li class="li hr"><span class="m">→</span><span>Drones and satellite constellations also had to appear in the same product.</span></li></ul></section>
+<section id="role" class="sec hr"><div class="k">02 · My role</div><h2>What I owned</h2><p>I led the UX for the module and the analysis that set its priorities.</p></section>
+<section id="decisions" class="sec hr"><div class="k">03 · Key decisions</div><h2>The decisions that shaped it</h2><div class="dec hr"><span class="m">01</span><div><h3>Separate customers from internal noise</h3><p>I split the analysis into customer-only and staff-included views. With internal traffic removed, the real customer error picture appeared, and it was far worse than anyone assumed.</p></div></div><div class="dec hr"><span class="m">02</span><div><h3>Let data set the order</h3><p>Priorities came from the numbers: slow page loads, API timeouts, access errors and map errors, ranked by how many customers they hit.</p></div></div><div class="dec hr"><span class="m">03</span><div><h3>Design for real use</h3><p>A study of row actions showed where they are really used, and that customers almost never use the product on mobile, which changed where effort went.</p></div></div><div class="dec hr"><span class="m">04</span><div><h3>Choose the provider first</h3><p>Terminal activation runs Provider, Subscription, Hardware, Notes and Groups, then Review, so every new provider fits the same steps.</p></div></div><div class="dec hr"><span class="m">05</span><div><h3>Honest progress</h3><p>Activation shows each step’s live status, time estimates and a countdown. “View terminal” stays disabled until the terminal is ready, and users are told an email will follow.</p></div></div></section>
+<section id="solved" class="sec hr"><div class="k">04 · How I solved it</div><h2>From analysis to delivery</h2><ul><li class="li hr"><span class="m">→</span><span>I built the analysis decks and took them to the team.</span></li><li class="li hr"><span class="m">→</span><span>I designed the new provider’s vendor dashboard in Figma on the design system’s tokens, and compared nine AI and connectivity vendors.</span></li><li class="li hr"><span class="m">→</span><span>I designed the drone and satellite-constellation views and redesigned the connectivity header and fleet map.</span></li></ul></section>
+<section id="impact" class="sec hr"><div class="k">05 · Impact</div><h2>What changed</h2><p style="font-size: 20px; line-height: 32px; color: #f2f3f5">Engineering got a ranked list of fixes backed by evidence instead of anecdotes, and the module is ready for more than one provider.</p></section>
 </article>
 </div>
 </section>
 
-<section class="w" style="padding-top: 160px">
-<a href="../work/nathan-digital.html" class="hr" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 32px">
-<div><div class="k" style="margin-bottom: 12px">Next case study · 04</div><div style="font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.035em">Building the design function at Nathan Digital</div></div>
+<section class="w" style="padding-top: 120px">
+<a href="../work/digital-twin-openusd.html" class="hr" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 32px">
+<div><div class="k" style="margin-bottom: 12px">Next case study · 04</div><div style="font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.035em">Leviathan digital twin</div></div>
 <span class="b bw">Read next →</span>
 </a>
 </section>

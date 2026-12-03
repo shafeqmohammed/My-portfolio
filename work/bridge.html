@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bridge — GPU as a Service · Case study</title>
-<meta name="description" content="Making GPU infrastructure understandable: how people connect, configure, operate and recover — without needing to think like the infrastructure.">
+<title>Bridge: one GPU platform, from infrastructure to AI workloads · Case study</title>
+<meta name="description" content="I turned Bridge from a collection of technical services into one GPU orchestration platform. Tenants build infrastructure and run AI workloads in it, and operators keep it healthy.">
 <meta name="theme-color" content="#05070c">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Bridge — GPU as a Service · Case study">
-<meta property="og:description" content="Making GPU infrastructure understandable: how people connect, configure, operate and recover — without needing to think like the infrastructure.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bridge: one GPU platform, from infrastructure to AI workloads · Case study">
+<meta property="og:description" content="I turned Bridge from a collection of technical services into one GPU orchestration platform. Tenants build infrastructure and run AI workloads in it, and operators keep it healthy.">
 <meta property="og:image" content="../assets/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -30,11 +30,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 .gl{background:rgba(26,29,37,0.55);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),inset 0 0 0 1px rgba(255,255,255,0.10),0 24px 48px -28px rgba(0,0,0,0.55)}
 .bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap}
 .ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
-.ip{color:#8cbff2;background:rgba(140,191,242,0.12);box-shadow:inset 0 0 0 1px rgba(140,191,242,0.45)}
-.wn{color:#f5c96a;background:rgba(245,201,106,0.12);box-shadow:inset 0 0 0 1px rgba(245,201,106,0.45)}
-.er{color:#ff8f8f;background:rgba(255,143,143,0.12);box-shadow:inset 0 0 0 1px rgba(255,143,143,0.45)}
 .nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
-.dot{width:8px;height:8px;border-radius:9999px;display:inline-block;flex:none}
 .d{font-size:64px;line-height:64px;font-weight:600;letter-spacing:-0.04em}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .body{display:grid;grid-template-columns:220px minmax(0,720px);gap:96px;align-items:start}
@@ -47,13 +43,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 .dec{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:28px 0}
 .dec h3{margin:0 0 8px;font-size:20px;line-height:26px;font-weight:500;letter-spacing:-0.02em}
 .dec p{margin:0 0 12px;font-size:15px;line-height:24px;color:#a9afbc}
-.tr{display:grid;grid-template-columns:160px minmax(0,1fr) 180px;gap:16px;padding:14px 20px;align-items:center;font-size:14px;line-height:22px}
 .c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ph{color:#f5c96a}
-@media (max-width:900px){.w{padding:0 16px}.d{font-size:44px;line-height:48px}.meta,.c2,.c3{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);gap:32px}.toc{display:none}.tr{grid-template-columns:minmax(0,1fr)}}
+.team{display:grid;grid-template-columns:repeat(10,28px);gap:14px}
+.p{width:28px;height:28px;border-radius:9999px;background:rgba(255,255,255,0.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
+.p.d1{background:rgba(75,141,255,0.30);box-shadow:inset 0 0 0 1px #4b8dff}
+@media (max-width:900px){.w{padding:0 16px}.d{font-size:44px;line-height:48px}.meta,.c2{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);gap:32px}.toc{display:none}.team{grid-template-columns:repeat(7,28px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (prefers-reduced-transparency:reduce){.gl{background:#14171d;backdrop-filter:none}}
+
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:14px;line-height:22px}
+.tbl th{text-align:left;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc;font-weight:500;padding:0 16px 12px 0}
+.tbl td{padding:14px 16px 14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);vertical-align:top;color:#c9cdd6}
+.tbl td:first-child{color:#f2f3f5}
+.sec ul{margin:0;padding:0;list-style:none}
+.ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
+.ip{color:#8cbff2;background:rgba(140,191,242,0.12);box-shadow:inset 0 0 0 1px rgba(140,191,242,0.45)}
+.wn{color:#f5c96a;background:rgba(245,201,106,0.12);box-shadow:inset 0 0 0 1px rgba(245,201,106,0.45)}
+.er{color:#ff8f8f;background:rgba(255,143,143,0.12);box-shadow:inset 0 0 0 1px rgba(255,143,143,0.45)}
+.nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
+.photo{margin:0 0 96px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.photo img{width:100%;display:block}
+@media (max-width:900px){.tbl{font-size:13px}}
 </style>
 <script src="../assets/js/main.js" defer></script>
 </head>
@@ -72,42 +83,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 </header>
 
 <section class="w" style="padding-top: 64px">
-<nav aria-label="Breadcrumb" class="m" style="display: flex; gap: 8px; margin-bottom: 48px"><a href="../work.html" style="color: #a9afbc">Work</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #f2f3f5">Bridge</span></nav>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px"><span class="k">Case study 01 · Armada.ai</span><span class="bd nt">[Status: shipped / in progress]</span></div>
-<h1 class="d" style="margin: 0; max-width: 900px">Bridge — GPU as a Service</h1>
-<p style="margin: 24px 0 0; max-width: 760px; font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.025em; color: #a9afbc">Making GPU infrastructure understandable: how people connect, configure, operate and recover — without needing to think like the infrastructure.</p>
+<nav aria-label="Breadcrumb" class="m" style="display: flex; gap: 8px; margin-bottom: 48px"><a href="../work.html" style="color: #a9afbc">Work</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #f2f3f5">Bridge — GPU orchestration</span></nav>
+<div class="k" style="margin-bottom: 24px">Case study 01 · Armada · AI infrastructure</div>
+<h1 class="d" style="margin: 0; max-width: 960px">Bridge: one GPU platform, from infrastructure to AI workloads</h1>
+<p style="margin: 24px 0 0; max-width: 760px; font-size: 22px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; color: #a9afbc">I turned Bridge from a collection of technical services into one GPU orchestration platform. Tenants build infrastructure and run AI workloads in it, and operators keep it healthy.</p>
 
 <div class="meta hr" style="margin-top: 64px; padding-top: 24px">
-<div><div class="k" style="margin-bottom: 8px">Role</div><div style="font-size: 14px; line-height: 22px">UX Lead · <span class="ph">[confirm scope]</span></div></div>
-<div><div class="k" style="margin-bottom: 8px">Company</div><div style="font-size: 14px; line-height: 22px">Armada.ai</div></div>
-<div><div class="k" style="margin-bottom: 8px">Timeline</div><div style="font-size: 14px; line-height: 22px" class="ph">[Start – end]</div></div>
-<div><div class="k" style="margin-bottom: 8px">Focus</div><div style="font-size: 14px; line-height: 22px">Product strategy + technical UX</div></div>
+<div><div class="k" style="margin-bottom: 8px">Role</div><div style="font-size: 14px; line-height: 22px">UX Lead</div></div>
+<div><div class="k" style="margin-bottom: 8px">Company</div><div style="font-size: 14px; line-height: 22px">Armada</div></div>
+<div><div class="k" style="margin-bottom: 8px">Timeline</div><div style="font-size: 14px; line-height: 22px">Mar–Jun and Dec 2026</div></div>
+<div><div class="k" style="margin-bottom: 8px">Focus</div><div style="font-size: 14px; line-height: 22px">Platform UX + operator tooling</div></div>
 </div>
-
 <figure style="margin: 48px 0 0">
-<div class="st" style="height: 640px; display: flex; align-items: flex-end; justify-content: center; padding: 48px; box-sizing: border-box">
-<img loading="lazy" decoding="async" src="../assets/images/case-bridge.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 24px; width: 100%; max-width: 980px; align-items: stretch; justify-content: space-between">
-<div class="gl" style="flex: 1 1 380px; border-radius: 20px; padding: 24px; box-sizing: border-box">
-<div class="k" style="margin-bottom: 16px">Configure workload</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; background: rgba(75,141,255,0.16); box-shadow: inset 0 0 0 1px #4b8dff"><div><div style="font-size: 14px; font-weight: 500">GPU class A</div><div class="m">High memory · training</div></div><span class="m" style="color: #f2f3f5">Available now</span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10)"><div><div style="font-size: 14px; font-weight: 500">GPU class B</div><div class="m">Balanced · inference</div></div><span class="m">Available now</span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10)"><div><div style="font-size: 14px; font-weight: 500">GPU class C</div><div class="m">Limited capacity</div></div><span class="m" style="color: #f5c96a">Queue expected</span></div>
+<div class="st" style="min-height: 520px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
+<img loading="lazy" decoding="async" src="../assets/images/case-bridge.svg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55">
+<div class="gl" style="position: relative; flex: 1 1 320px; max-width: 420px; border-radius: 20px; padding: 24px; box-sizing: border-box"><div class="k" style="margin-bottom: 16px">Node gpu-node-14</div><div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>State</div><span class="bd er">Allocation blocked</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>Blocking alert<div class="m">No more hunting across screens</div></div><span class="m" style="color: #f2f3f5">Shown on Overview</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>Provisioning</div><span class="m" style="color: #f2f3f5">Discovery → Validated → Ready</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>Hardware</div><span class="m" style="color: #f2f3f5">8 × GPU · NVLink</span></div></div><div class="hr" style="margin-top: 16px; padding-top: 14px; font-size: 13px; color: #a9afbc">State, version, SLA and time in state always visible</div></div>
 </div>
-<div class="hr" style="margin-top: 20px; padding-top: 16px; display: flex; justify-content: space-between; font-size: 13px"><span style="color: #a9afbc">Estimated cost shown before you commit</span><span>Review →</span></div>
-</div>
-<div class="gl" style="flex: 1 1 300px; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
-<div class="k" style="margin-bottom: 2px">Workloads</div>
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>training-run-07</span><span class="bd ok"><span class="dot" style="background: #6fdc9c"></span>Running</span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>inference-api</span><span class="bd ip"><span class="dot" style="background: #8cbff2"></span>Provisioning</span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>eval-batch-02</span><span class="bd wn"><span class="dot" style="background: #f5c96a"></span>Idle</span></div>
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 14px"><span>finetune-03</span><span class="bd er"><span class="dot" style="background: #ff8f8f"></span>Failed</span></div>
-<div style="margin-top: auto; padding: 12px 14px; border-radius: 14px; background: rgba(255,143,143,0.08); box-shadow: inset 0 0 0 1px rgba(255,143,143,0.30); font-size: 13px; line-height: 20px; color: #f2f3f5">finetune-03 stopped: capacity was reclaimed. <span style="color: #8ab4ff">Retry on class B</span></div>
-</div>
-</div>
-</div>
-<figcaption class="m" style="margin-top: 12px">Illustrative recreation of the concepts — not production UI.</figcaption>
+<figcaption class="m" style="margin-top: 12px">Illustrative recreation of the concepts, not production UI.</figcaption>
 </figure>
 </section>
 
@@ -115,102 +107,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 <div class="body">
 <nav aria-label="On this page" class="toc">
 <span class="k" style="margin-bottom: 12px">On this page</span>
-<a href="#overview">Overview</a><a href="#problem">The problem</a><a href="#role">My role</a><a href="#difficult">What made it difficult</a><a href="#decisions">Key decisions</a><a href="#states">System states</a><a href="#validation">Validation</a><a href="#outcome">Outcome</a><a href="#next">What I’d improve next</a>
+<a href="#challenge">The challenge</a><a href="#role">My role</a><a href="#decisions">Key decisions</a><a href="#solved">How I solved it</a><a href="#impact">Impact</a>
 </nav>
 <article>
 
-<section id="overview" class="sec hr">
-<span class="k">01 — Overview</span>
-<h2>Infrastructure people can operate with confidence</h2>
-<p>Bridge is Armada’s GPU-as-a-Service experience. Teams use it to get GPU compute for AI workloads: connect to the service, choose and configure capacity, run and monitor workloads, and recover when something goes wrong.</p>
-<p>The design challenge was not drawing a console. It was translating a deeply technical system — hardware classes, capacity, provisioning, usage and failure — into a sequence of decisions that people can understand and trust.</p>
-</section>
-
-<section id="problem" class="sec hr">
-<span class="k">02 — The problem</span>
-<h2>The system’s structure is not the user’s mental model</h2>
-<p>Infrastructure products tend to expose their own architecture: clusters, nodes, quotas, logs. The people using them think in workloads, deadlines and budgets. That gap shows up as hesitation during configuration, uncertainty about what a workload is doing, and support requests when a state is unclear.</p>
-<p>Three questions had to be answerable at every point: <span style="color: #f2f3f5">What is happening right now? What needs my attention? What happens if I take this action?</span></p>
-<p class="ph">[Add who experienced the problem — e.g. ML engineers, platform admins, decision-makers — and any evidence: support themes, research quotes, drop-off points.]</p>
-</section>
-
-<section id="role" class="sec hr">
-<span class="k">03 — My role</span>
-<h2>What I owned</h2>
-<div class="gl" style="border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div class="li" style="padding: 0; color: #f2f3f5"><span class="m">→</span><span class="ph">[Your ownership — e.g. end-to-end UX for provisioning and monitoring, information architecture, interaction model]</span></div>
-<div class="li" style="padding: 0; color: #f2f3f5"><span class="m">→</span><span class="ph">[Who you worked with — product managers, engineering leads, researchers, other designers]</span></div>
-<div class="li" style="padding: 0; color: #f2f3f5"><span class="m">→</span><span class="ph">[What others owned — keep the line between your contribution and the team’s clear]</span></div>
-</div>
-</section>
-
-<section id="difficult" class="sec hr">
-<span class="k">04 — What made it difficult</span>
-<h2>Constraints that shaped the design</h2>
-<div class="li hr"><span class="m">01</span><span><span style="color: #f2f3f5">Capacity changes in real time.</span> What is available when a user starts configuring may not be available when they confirm.</span></div>
-<div class="li hr"><span class="m">02</span><span><span style="color: #f2f3f5">Long-running, asynchronous states.</span> Provisioning and workloads run for minutes to days; the interface has to stay truthful the whole time.</span></div>
-<div class="li hr"><span class="m">03</span><span><span style="color: #f2f3f5">Cost and consequence.</span> Configuration choices carry real cost, so uncertainty at the moment of commitment is expensive.</span></div>
-<div class="li hr"><span class="m">04</span><span><span style="color: #f2f3f5">Different expertise levels.</span> Infrastructure specialists and model builders use the same product with very different vocabularies.</span></div>
-</section>
-
-<section id="decisions" class="sec hr">
-<span class="k">05 — Key decisions</span>
-<h2>Four decisions that simplified the product</h2>
-<div class="dec hr"><span class="m" style="color: #4b8dff">01</span><div><h3>Organise around the workload, not the hardware</h3><p>The workload became the primary object. Hardware, capacity and usage are attributes of a workload rather than separate places to navigate.</p><p class="m">Trade-off: specialists lose a hardware-first view, so it remains available as a secondary lens.</p></div></div>
-<div class="dec hr"><span class="m" style="color: #4b8dff">02</span><div><h3>One state model, everywhere</h3><p>Every workload uses the same small set of states, with the same names, colours, icons and next actions in lists, detail views and notifications.</p><p class="m">Trade-off: some engineering sub-states are grouped, with detail one level down.</p></div></div>
-<div class="dec hr"><span class="m" style="color: #4b8dff">03</span><div><h3>Show trade-offs at the moment of choice</h3><p>Availability, expected wait and estimated cost sit beside each option before the user commits, instead of appearing after the fact.</p><p class="m">Trade-off: estimates need clear labelling so they are not read as guarantees.</p></div></div>
-<div class="dec hr" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.10)"><span class="m" style="color: #4b8dff">04</span><div><h3>Make every failure recoverable</h3><p>Each error state says what happened, why it matters and the next best action — retry, change configuration or contact support — rather than only reporting a code.</p><p class="m">Trade-off: requires close work with engineering to map failure causes to actions.</p></div></div>
-<p class="ph" style="margin-top: 24px">[Replace or confirm each decision against what you actually decided, the alternatives you considered and how you influenced the direction.]</p>
-</section>
-
-<section id="states" class="sec hr">
-<span class="k">06 — System states</span>
-<h2>A shared vocabulary for workload state</h2>
-<div class="gl" style="border-radius: 20px; overflow: hidden">
-<div class="tr" style="background: rgba(255,255,255,0.04)"><span class="k">State</span><span class="k">What it means</span><span class="k">Primary action</span></div>
-<div class="tr hr"><span class="bd nt" style="justify-self: start">Requested</span><span style="color: #a9afbc">Request received; configuration not yet confirmed</span><span>Edit request</span></div>
-<div class="tr hr"><span class="bd ip" style="justify-self: start">Provisioning</span><span style="color: #a9afbc">Capacity is being allocated</span><span>View progress</span></div>
-<div class="tr hr"><span class="bd ok" style="justify-self: start">Running</span><span style="color: #a9afbc">Workload active and using capacity</span><span>Monitor or stop</span></div>
-<div class="tr hr"><span class="bd wn" style="justify-self: start">Idle</span><span style="color: #a9afbc">Capacity allocated but not in use</span><span>Resume or release</span></div>
-<div class="tr hr"><span class="bd er" style="justify-self: start">Failed</span><span style="color: #a9afbc">Could not start, or stopped unexpectedly</span><span>See cause and retry</span></div>
-<div class="tr hr"><span class="bd nt" style="justify-self: start">Released</span><span style="color: #a9afbc">Capacity returned; history kept</span><span>View summary</span></div>
-</div>
-<p class="m" style="margin-top: 12px">Illustrative model — align names with the shipped product before publishing.</p>
-</section>
-
-<section id="validation" class="sec hr">
-<span class="k">07 — Validation</span>
-<h2>How we knew it worked</h2>
-<p class="ph">[The evidence you have: usability sessions, internal pilots, telemetry on task completion, support-ticket trends, engineering feedback. State what was tested, with whom and what changed as a result.]</p>
-</section>
-
-<section id="outcome" class="sec hr">
-<span class="k">08 — Outcome</span>
-<h2>Shipped, in progress and still unmeasured</h2>
-<div class="c2">
-<div class="gl" style="border-radius: 20px; padding: 24px"><span class="bd ok">Shipped</span><p class="ph" style="margin: 16px 0 0; font-size: 15px; line-height: 24px">[What is live today]</p></div>
-<div class="gl" style="border-radius: 20px; padding: 24px"><span class="bd ip">In progress</span><p class="ph" style="margin: 16px 0 0; font-size: 15px; line-height: 24px">[What is designed or being built]</p></div>
-</div>
-<div class="c3" style="margin-top: 16px">
-<div class="gl" style="border-radius: 20px; padding: 24px"><div style="font-size: 52px; line-height: 56px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums" class="ph">[—]</div><div style="font-size: 13px; font-weight: 500; margin-top: 8px">[Verified metric]</div><div class="m" style="margin-top: 4px">[Source and period]</div></div>
-<div class="gl" style="border-radius: 20px; padding: 24px"><div style="font-size: 52px; line-height: 56px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums" class="ph">[—]</div><div style="font-size: 13px; font-weight: 500; margin-top: 8px">[Verified metric]</div><div class="m" style="margin-top: 4px">[Source and period]</div></div>
-<div class="gl" style="border-radius: 20px; padding: 24px"><div style="font-size: 52px; line-height: 56px; font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums" class="ph">[—]</div><div style="font-size: 13px; font-weight: 500; margin-top: 8px">[Verified metric]</div><div class="m" style="margin-top: 4px">[Source and period]</div></div>
-</div>
-<p class="m" style="margin-top: 12px">Only verified outcomes are shown. Where impact is not yet measured, the page says so.</p>
-</section>
-
-<section id="next" class="sec hr" style="margin-bottom: 0">
-<span class="k">09 — What I’d improve next</span>
-<h2>Next</h2>
-<p class="ph">[What you would change with more time or evidence — e.g. predictive capacity guidance, cost visibility across a team, richer failure diagnostics.]</p>
-</section>
+<section id="challenge" class="sec hr"><div class="k">01 · The challenge</div><h2>What made it hard</h2><ul><li class="li hr"><span class="m">→</span><span>Bridge pools GPUs from data centres and cloud into one platform for many tenants. Each capability is complex on its own: VMs, Kubernetes clusters, high-performance storage, networking, fine-tuning, inference and agents, each with its own terms and its own ways of failing.</span></li><li class="li hr"><span class="m">→</span><span>Operators had to diagnose a GPU node across more than ten separate screens, and the alerts that blocked allocation were hidden.</span></li><li class="li hr"><span class="m">→</span><span>Without one model tying it all together, Bridge would have shipped as a set of disconnected tools.</span></li></ul></section>
+<section id="role" class="sec hr"><div class="k">02 · My role</div><h2>What I owned</h2><p>I led the UX for the whole platform: the creation flow for every workload type, node operations, onboarding and notifications.</p></section>
+<section id="decisions" class="sec hr"><div class="k">03 · Key decisions</div><h2>The decisions that shaped it</h2><div class="dec hr"><span class="m">01</span><div><h3>One structure for the platform</h3><p>Bridge is organised as Infrastructure (Compute, Kubernetes, Network), Data fabric (Storage, Artifacts), AI studio, Token factory (Models, Endpoints), Marketplace, Observability and Admin (Approvals, Quotas).</p></div></div><div class="dec hr"><span class="m">02</span><div><h3>Consistent creation flows</h3><p>VMs, Kubernetes clusters, storage, networks, fine-tuning jobs, inference endpoints and agents are all created through the same pattern, so learning one teaches the rest.</p></div></div><div class="dec hr"><span class="m">03</span><div><h3>Show what is blocking first</h3><p>An alert that prevents GPU allocation now appears on the node’s Overview instead of a separate screen. State, version, SLA and time in state are always visible.</p></div></div><div class="dec hr"><span class="m">04</span><div><h3>Make raw system data readable</h3><p>Provisioning JSON became a readable history: setup, discovery and validation, discovered, ready. Hardware became chips with counts.</p></div></div><div class="dec hr"><span class="m">05</span><div><h3>Notifications are part of the product</h3><p>One email framework covers provisioning, trials, alerts, camera status and support, and renders correctly in Outlook.</p></div></div></section>
+<section id="solved" class="sec hr"><div class="k">04 · How I solved it</div><h2>From analysis to delivery</h2><ul><li class="li hr"><span class="m">→</span><span>I audited the node experience and surfaced data-quality problems nobody had flagged, such as hardware details that disagreed between tabs and checks that were switched off.</span></li><li class="li hr"><span class="m">→</span><span>I designed the GPU allocation flow and the onboarding sequence: set up infrastructure, create the tenant, allocate resources, create the admin user. The screen gives an honest wait time: “Ready in about 8 minutes”.</span></li><li class="li hr"><span class="m">→</span><span>I built 8 production email templates in HTML that fill in their values automatically and fall back gracefully in Outlook.</span></li></ul></section>
+<section id="impact" class="sec hr"><div class="k">05 · Impact</div><h2>What changed</h2><p style="font-size: 20px; line-height: 32px; color: #f2f3f5">Bridge now reads as one platform, not a set of services. Tenants move from infrastructure to AI workloads through consistent flows, and operators see what is blocking a node at a glance. These patterns became the foundation of the Bridge Design System.</p></section>
 </article>
 </div>
 </section>
 
-<section class="w" style="padding-top: 160px">
+<section class="w" style="padding-top: 120px">
 <a href="../work/sovereign-ai.html" class="hr" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 32px">
-<div><div class="k" style="margin-bottom: 12px">Next case study · 02</div><div style="font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.035em">Sovereign AI / Azure Local</div></div>
+<div><div class="k" style="margin-bottom: 12px">Next case study · 02</div><div style="font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.035em">Sovereign AI Grid</div></div>
 <span class="b bw">Read next →</span>
 </a>
 </section>

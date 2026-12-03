@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   // services that accept a POST of form fields (e.g. "https://formspree.io/f/abcd1234").
   formEndpoint: "",
   // Used for the email fallback above.
-  contactEmail: "hello@example.com",
+  contactEmail: "",
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -82,7 +82,7 @@ function setupContactForm() {
         form.reset();
         say("Thanks, your message is on its way. I’ll reply soon.");
       } catch {
-        say(`Sorry, that didn’t send. Please email ${SITE_CONFIG.contactEmail} instead.`);
+        say("Sorry, that didn’t send. Please try again, or message me on LinkedIn.");
       } finally {
         button.disabled = false;
       }
@@ -109,7 +109,7 @@ function setupContactForm() {
       form.reset();
       say("Thanks, your message is on its way. I’ll reply soon.");
     } catch {
-      say(`Sorry, that didn’t send. Please email ${SITE_CONFIG.contactEmail} instead.`);
+      say("Sorry, that didn’t send. Please try again, or message me on LinkedIn.");
     } finally {
       button.disabled = false;
     }
