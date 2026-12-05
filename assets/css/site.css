@@ -219,3 +219,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 @media (max-width:1000px){.globe-wrap{width:100%;margin:0 auto;max-width:560px}.me .facts{grid-column:auto}}
 @media (max-width:1000px){.me{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media (max-width:700px){.me .eyebrow{flex-wrap:wrap;font-size:11px;letter-spacing:.1em}.globe-wrap{width:100%;margin:0}.g-c2{white-space:normal;max-width:220px}}
+/* headings: serif only (DM Serif Display), no sans/serif mixing */
+h1,h2,h3,.name,.display,.h2,.h3,.giant,.quote,.hello,.p-info h3,.more-list b,.timeline b,.post h3,.principles h3,.tile h3,.logo span{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.015em!important}
+h1 em,h2 em,h3 em,.name em,.h2 em,.h3 em,.giant em,.quote em,.logo i,.hello,.p-num{font-style:normal!important;font-size:1em!important;letter-spacing:inherit!important}
+.name{line-height:.95}
+.p-info h3{font-size:28px}.more-list b{font-size:clamp(21px,2.2vw,28px)}
+.hello{font-size:clamp(28px,3vw,40px)!important}
