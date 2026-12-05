@@ -38,7 +38,7 @@
 <section class="wrap pr-hero" data-ov="Process">
 <p class="eyebrow reveal"><span class="live"></span>How I work · Research to release</p>
 <h1 class="h1x reveal">From a question to <em>evidence</em>, to a decision the team can ship.</h1>
-<p class="lede left reveal">This is the toolkit I use on complex products: use cases, research plans, PRDs, usability tests and A/B tests. The artifacts below use sample content to show the method. Where a project used a method for real, it’s linked at the bottom.</p>
+<p class="lede left reveal">This is the toolkit I use on complex products: use cases, research plans, PRDs, usability tests and A/B tests. The use cases come from Armada’s public industries; the other artifacts use sample content to show the method. Where a project used a method for real, it’s linked at the bottom.</p>
 </section>
 
 <section class="wrap sec" data-ov="Flow">
@@ -53,14 +53,18 @@
 </section>
 
 <section class="wrap sec" data-ov="Use cases">
-<div class="sec-head reveal"><p class="eyebrow">02 — Use cases</p><h2 class="h2">Start with who acts, <em>and why.</em></h2><p class="body">Before screens, I map the actors and the jobs they need done. On infrastructure products the same object, such as a GPU node, means very different things to different people.</p></div>
-<div class="doc reveal"><div class="doc-bar"><span></span><span></span><span></span><b>use-cases.md</b><em>Sample content</em></div>
-<table class="uc"><thead><tr><th>Actor</th><th>Goal</th><th>Trigger</th><th>Success looks like</th><th>Priority</th></tr></thead><tbody>
-<tr><td>Platform operator</td><td>Find why a node can’t take work</td><td>Alert or failed allocation</td><td>Cause and next step visible on one screen</td><td><s class="p1">P1</s></td></tr>
-<tr><td>Tenant admin</td><td>Give a new engineer the right access</td><td>New hire, project change</td><td>Role granted without a support ticket</td><td><s class="p1">P1</s></td></tr>
-<tr><td>ML engineer</td><td>Deploy a model as an endpoint</td><td>Model ready for testing</td><td>Endpoint live with a known cost per hour</td><td><s class="p2">P2</s></td></tr>
-<tr><td>Finance owner</td><td>Understand this month’s spend</td><td>Invoice or budget review</td><td>Spend explained by team and resource</td><td><s class="p2">P2</s></td></tr>
+<div class="sec-head reveal"><p class="eyebrow">02 — Use cases</p><h2 class="h2">Start with who acts, <em>and why.</em></h2><p class="body">Before screens, I map the actors and the jobs they need done. At Armada the work happens where data is generated: rigs, mines, factories, forward bases and remote towns, often with weak or no connectivity. The same edge platform, Atlas, Galleon, Bridge and Marketplace, has to make sense to each of them.</p></div>
+<div class="doc reveal"><div class="doc-bar"><span></span><span></span><span></span><b>use-cases.md</b><em>Industries from armada.ai</em></div>
+<table class="uc"><thead><tr><th>Industry · actor</th><th>Goal</th><th>Constraint</th><th>Success looks like</th><th>Armada product</th></tr></thead><tbody>
+<tr><td>Oil and gas · drilling operations lead</td><td>Improve safety and cut non-production days with automated drilling</td><td>Remote rig, data produced on site</td><td>Real-time data and AI-driven operations at the rig, not after upload</td><td><s class="p1">Galleon</s> <s class="p2">Atlas</s></td></tr>
+<tr><td>Defense · mission IT owner</td><td>Run AI for a mission without a cloud link</td><td>Forward-deployed, air-gapped, disconnected or degraded links</td><td>Sovereign compute that keeps working with no cloud dependency</td><td><s class="p1">Galleon</s> <s class="p2">Bridge</s></td></tr>
+<tr><td>Mining · site operations manager</td><td>Speed up exploration, automate equipment and protect workers</td><td>Underground, hard to connect</td><td>Connected assets and safety alerts, above and below ground</td><td><s class="p2">Atlas</s> <s class="p2">Marketplace</s></td></tr>
+<tr><td>Manufacturing and logistics · plant manager</td><td>Improve quality, increase automation and protect workers</td><td>Many sites, mixed connectivity</td><td>One view of every site, with insights from the data it produces</td><td><s class="p2">Atlas</s> <s class="p2">Marketplace</s></td></tr>
+<tr><td>Public sector · emergency response lead</td><td>Respond faster to landslides, floods and other events</td><td>Remote areas, sensitive data</td><td>Drone and sensor data analysed in the field, kept compliant</td><td><s class="p1">Galleon</s> <s class="p2">Atlas</s></td></tr>
+<tr><td>Telecommunications · network operator</td><td>Make networks more efficient, secure and adaptable</td><td>Distributed infrastructure</td><td>Predictive insight and resilient, centrally managed operations</td><td><s class="p2">Atlas</s> <s class="p2">Bridge</s></td></tr>
+<tr><td>GPU owner · platform operator</td><td>Turn existing GPUs into a managed, sovereign cloud</td><td>Data must stay in the organisation or country</td><td>GPU capacity offered as a service, with clear access and cost</td><td><s class="p1">Bridge</s></td></tr>
 </tbody></table></div>
+<p class="body" style="margin-top:14px;font-size:13px;color:var(--tx3)">Industries and product roles are from armada.ai. The goals, constraints and success criteria are my framing for design work.</p>
 </section>
 
 <section class="wrap sec" data-ov="Research">
