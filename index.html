@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shafeq Mohammed — Portfolio</title>
 <meta name="description" content="Shafeq Mohammed is a design leader in Dubai who builds design teams and AI-native design practices for complex AI and enterprise products.">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Shafeq Mohammed — Portfolio">
 <meta property="og:description" content="Shafeq Mohammed is a design leader in Dubai who builds design teams and AI-native design practices for complex AI and enterprise products.">
@@ -17,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -24,7 +28,7 @@
 <header class="nav">
 <a class="logo" href="index.html">Shafeq Mohammed</a>
 <nav aria-label="Main">
-<a href="work.html">Work</a><a href="process.html">Process</a><a href="editorial.html">Writing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
 </nav>
 </header>
 
@@ -43,10 +47,9 @@
 
 <nav class="wrap cats" aria-label="Sections">
 <a href="#work"><span class="ci"><img src="assets/images/screens/bridge-node.webp" alt=""></span>Work</a>
-<a href="process.html"><span class="ci"><img src="assets/images/screens/design-qa.webp" alt=""></span>Process</a>
-<a href="editorial.html"><span class="ci"><img src="assets/images/screens/article-after.webp" alt=""></span>Writing</a>
+<a href="editorial.html"><span class="ci"><img src="assets/images/screens/article-after.webp" alt=""></span>Editorial</a>
+<a href="book.html"><span class="ci"><img src="assets/images/book-cover.svg" alt=""></span>Book</a>
 <a href="about.html"><span class="ci"><img src="assets/images/portrait-bw.jpg" alt=""></span>About</a>
-<a href="contact.html"><span class="ci"><img src="assets/images/speaking-armada.jpg" alt=""></span>Contact</a>
 </nav>
 
 <section class="shelf" id="work">
@@ -85,7 +88,7 @@
 </section>
 
 <section class="shelf">
-<div class="wrap sh-head"><h2><b>Writing.</b> Thoughts beyond the interface.</h2><a class="more" href="editorial.html">All articles ›</a></div>
+<div class="wrap sh-head"><h2><b>Editorials.</b> Thoughts beyond the interface.</h2><a class="more" href="editorial.html">All articles ›</a></div>
 <div class="track">
 <a class="wcard" href="article.html"><p class="k">Essay · 5 min read</p><h3>Beyond the Interface: What Product Design Really Solves</h3></a>
 <a class="wcard" href="editorial.html"><p class="k">Coming soon</p><h3>Designing Dashboards Around Decisions, Not Data</h3></a>
@@ -112,6 +115,6 @@
 </section>
 </main>
 
-<footer class="foot wrap"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="process.html">Process</a><a href="editorial.html">Writing</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></footer>
+<footer class="foot wrap"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html">About</a></nav></footer>
 </body>
 </html>

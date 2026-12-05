@@ -38,3 +38,17 @@ document.querySelectorAll('.shelf').forEach(sh => {
   b[0].addEventListener('click', () => t.scrollBy({ left: -step(), behavior: 'smooth' }));
   b[1].addEventListener('click', () => t.scrollBy({ left: step(), behavior: 'smooth' }));
 });
+// Theme toggle: auto (follow system) → light → dark
+(() => {
+  const b = document.querySelector('.theme-btn'); if (!b) return;
+  const order = ['auto', 'light', 'dark'];
+  const cur = () => document.documentElement.dataset.theme || 'auto';
+  const show = () => { b.title = 'Theme: ' + cur(); b.setAttribute('aria-label', 'Colour theme: ' + cur() + '. Click to change'); };
+  b.addEventListener('click', () => {
+    const next = order[(order.indexOf(cur()) + 1) % 3];
+    if (next === 'auto') { delete document.documentElement.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { document.documentElement.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {} }
+    show();
+  });
+  show();
+})();
