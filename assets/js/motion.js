@@ -16,7 +16,7 @@
   }
 
   // 2. Staggered reveal for cards, tiles and headings
-  const groups = ['.h-eyebrow,.h-sub,.h-links', '.cats a', '.sh-head', '.track > *', '.tiles > *', '.s-cta'];
+  const groups = ['.h-eyebrow,.h-sub,.h-links', '.cats a', '.sh-head', '.track > *', '.tiles > *', '.app-grid > *', '.s-cta'];
   const items = [];
   groups.forEach(sel => document.querySelectorAll(sel).forEach((el, n) => { el.classList.add('rv'); el.style.setProperty('--d', (n % 6) * 70 + 'ms'); items.push(el); }));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

@@ -27,3 +27,4 @@ img{max-width:100%}
 @media (max-width:700px){.nav{height:auto;flex-wrap:wrap;row-gap:6px;padding:10px 16px}.nav .logo{font-size:16px}.nav nav{width:100%;justify-content:space-between;gap:12px}.nav nav a{font-size:13px}.theme-btn{margin-left:0;width:28px}}
 .ar .t{font-family:var(--serif)!important;font-weight:400!important;font-size:22px!important}
 blockquote p{font-family:var(--serif)!important;font-weight:400!important}
+.proj .t{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.01em!important}

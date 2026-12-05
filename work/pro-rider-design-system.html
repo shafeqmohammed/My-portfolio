@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Rider app and design system · Shafeq Mohammed</title>
+<meta name="description" content="A group motorcycle-riding app for iOS: 47 screens, a Lime design system with three palettes, and documented components with every state.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pro Rider app and design system">
+<meta property="og:description" content="A group motorcycle-riding app for iOS: 47 screens, a Lime design system with three palettes, and documented components with every state.">
+<meta property="og:image" content="../assets/images/ds/pr-mockups.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/ds.css">
+<script src="../assets/js/theme.js" defer></script>
+</head>
+<body>
+<header class="nav"><a class="logo" href="../index.html">Shafeq Mohammed</a><nav aria-label="Main"><a href="../work.html" class="on">Work</a><a href="../editorial.html">Editorial</a><a href="../book.html">Book</a><a href="../about.html">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></nav></header>
+<main class="dsw">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../work.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">Pro Rider</span></nav>
+<section class="hero">
+<p class="k">Pro Rider · Mobile app and design system · 2026</p>
+<h1>Pro Rider: plan, ride, conquer</h1>
+<p class="lead">An app for riding in groups: plan a route, gather a crew with a captain and a sweeper, ride with a live group map and one-tap SOS, then share the ride and split the costs. The app and its design system were designed end to end.</p>
+<div class="facts"><div><span class="k">Platform</span><p>iOS, 375 × 812 frames</p></div><div><span class="k">Screens</span><p>47, from splash to garage and store</p></div><div><span class="k">System</span><p>Lime 1.0, with Orange and Lavender palettes</p></div><div><span class="k">Covers</span><p>Foundations, buttons, fields, selection, feedback</p></div></div>
+</section>
+<figure class="herofig"><img src="../assets/images/ds/pr-mockups.webp" alt="Pro Rider: plan, ride, conquer cover" width="2471" height="667"><figcaption>Splash, onboarding and sign-in from the Figma mockups.</figcaption></figure>
+<nav class="jump" aria-label="On this page"><a href="#brand">Brand</a><a href="#app">The app</a><a href="#system">Design system</a><a href="#boards">Component boards</a><a href="#flows">User flows</a></nav><section class="sec" id="brand">
+<div class="sh"><p class="k">01 · Brand</p><h2>A mark that moves</h2><p>The wordmark and symbol lean forward like a rider at speed, with the line “Plan. Ride. Conquer.” The app icon uses the symbol on its own.</p></div>
+<figure class="solo"><a href="../assets/images/ds/pr-logo.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/pr-logo.webp" alt="&lt;b&gt;Pro Rider logo" loading="lazy" width="943" height="633"></a><figcaption><b>Pro Rider logo.</b></figcaption></figure>
+</section>
+<section class="sec" id="app">
+<div class="sh"><p class="k">02 · The app</p><h2>The ride, from start to finish</h2><p>The screens follow the life of a ride: welcome and onboarding, sign-up, profile, home and community, planning a ride step by step, the ride lobby, ride mode, the live group map, SOS, the post-ride summary, and the garage, medals and store. Ride mode keeps the next turn, speed and crew status readable at a glance, and SOS is always one hold away.</p></div>
+<div class="phones"><figure class="phone"><div class="pf"><img src="../assets/images/ds/pra-splash.webp" alt="Splash screen" loading="lazy" width="375" height="812"></div><figcaption>Splash</figcaption></figure><figure class="phone"><div class="pf"><img src="../assets/images/ds/pra-onboard.webp" alt="Onboarding · plan screen" loading="lazy" width="375" height="812"></div><figcaption>Onboarding · plan</figcaption></figure><figure class="phone"><div class="pf"><img src="../assets/images/ds/pra-home.webp" alt="Home screen" loading="lazy" width="375" height="1140"></div><figcaption>Home</figcaption></figure><figure class="phone"><div class="pf"><img src="../assets/images/ds/pra-map.webp" alt="Live group map screen" loading="lazy" width="375" height="812"></div><figcaption>Live group map</figcaption></figure><figure class="phone"><div class="pf"><img src="../assets/images/ds/pra-ride.webp" alt="Ride mode screen" loading="lazy" width="375" height="812"></div><figcaption>Ride mode</figcaption></figure><figure class="phone"><div class="pf"><img src="../assets/images/ds/pra-sos.webp" alt="SOS screen" loading="lazy" width="375" height="812"></div><figcaption>SOS</figcaption></figure></div>
+</section>
+<section class="sec" id="system">
+<div class="sh"><p class="k">03 · Design system</p><h2>One style, three palettes</h2><p>The system is called Lime. Every component is built on tokens, so the same screens re-theme to Orange or Lavender without redrawing. The components page collects colour, type, buttons, inputs, selection, badges, cards, alerts and progress in one view.</p></div>
+<div class="g2"><figure class=""><a href="../assets/images/ds/pra-components.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/pra-components.webp" alt="&lt;b&gt;Components" loading="lazy" width="1440" height="1560"></a><figcaption><b>Components.</b> The working set used across the app.</figcaption></figure><figure class=""><a href="../assets/images/ds/pra-themes.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/pra-themes.webp" alt="&lt;b&gt;Themes" loading="lazy" width="1440" height="1720"></a><figcaption><b>Themes.</b> Lime, Orange and Lavender on the same components.</figcaption></figure></div>
+</section>
+<section class="sec" id="boards">
+<div class="sh"><p class="k">04 · Component boards</p><h2>Every state, written down</h2><p>Each board documents a family with its rules. Buttons have four levels of intent (primary, secondary, ghost, destructive) and five states each, at 56 px high with touch targets of at least 44 px. Fields cover four input types in six states. Selection, navigation, avatars, chips, badges, alerts, toasts, dialogs, sheets and progress each come with usage guidance. Scroll inside each board to read it.</p></div>
+<div class="boards"><figure class="board"><div class="bscroll" tabindex="0" role="region" aria-label="Foundations board, scrollable"><img src="../assets/images/ds/pr-foundation.webp" alt="Foundations documentation board" loading="lazy" width="375" height="4356"></div><figcaption><b>Foundations</b></figcaption></figure><figure class="board"><div class="bscroll" tabindex="0" role="region" aria-label="Buttons &amp; actions board, scrollable"><img src="../assets/images/ds/pr-buttons.webp" alt="Buttons &amp; actions documentation board" loading="lazy" width="375" height="3672"></div><figcaption><b>Buttons & actions</b></figcaption></figure><figure class="board"><div class="bscroll" tabindex="0" role="region" aria-label="Fields &amp; validation board, scrollable"><img src="../assets/images/ds/pr-fields.webp" alt="Fields &amp; validation documentation board" loading="lazy" width="415" height="4268"></div><figcaption><b>Fields & validation</b></figcaption></figure><figure class="board"><div class="bscroll" tabindex="0" role="region" aria-label="Selection &amp; navigation board, scrollable"><img src="../assets/images/ds/pr-selection.webp" alt="Selection &amp; navigation documentation board" loading="lazy" width="375" height="3144"></div><figcaption><b>Selection & navigation</b></figcaption></figure><figure class="board"><div class="bscroll" tabindex="0" role="region" aria-label="Feedback &amp; surfaces board, scrollable"><img src="../assets/images/ds/pr-feedback.webp" alt="Feedback &amp; surfaces documentation board" loading="lazy" width="375" height="2940"></div><figcaption><b>Feedback & surfaces</b></figcaption></figure><figure class="board"><div class="bscroll" tabindex="0" role="region" aria-label="Sample page · profile board, scrollable"><img src="../assets/images/ds/pr-sample.webp" alt="Sample page · profile documentation board" loading="lazy" width="375" height="3557"></div><figcaption><b>Sample page · profile</b></figcaption></figure></div>
+</section>
+<section class="sec" id="flows">
+<div class="sh"><p class="k">05 · User flows</p><h2>How the screens connect</h2><p>The flows map each journey, from first launch and sign-up to planning, joining and finishing a ride, so the team can see every path and edge case before building.</p></div>
+<figure class="wide"><a href="../assets/images/ds/pra-flows.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/pra-flows.webp" alt="&lt;b&gt;User flows" loading="lazy" width="1440" height="1460"></a><figcaption><b>User flows.</b></figcaption></figure>
+</section>
+<p class="note">Screens are from the Figma files and use sample data. Click any image to open it at full size.</p>
+<div class="next"><a class="b bw" href="alcanza-design-system.html">Next: Alcanza Trade Desk →</a><a class="b bo" href="../work.html">All work</a></div>
+</main>
+<footer class="foot2"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="../work.html" class="on">Work</a><a href="../editorial.html">Editorial</a><a href="../book.html">Book</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></footer>
+</body>
+</html>

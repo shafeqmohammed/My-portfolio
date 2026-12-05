@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcanza Trade Desk design system · Shafeq Mohammed</title>
+<meta name="description" content="Tokens, components and reference screens for an export–import CRM, built on Ant Design v6 with light, dark and mobile themes.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Alcanza Trade Desk design system">
+<meta property="og:description" content="Tokens, components and reference screens for an export–import CRM, built on Ant Design v6 with light, dark and mobile themes.">
+<meta property="og:image" content="../assets/images/ds/al-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/ds.css">
+<script src="../assets/js/theme.js" defer></script>
+</head>
+<body>
+<header class="nav"><a class="logo" href="../index.html">Shafeq Mohammed</a><nav aria-label="Main"><a href="../work.html" class="on">Work</a><a href="../editorial.html">Editorial</a><a href="../book.html">Book</a><a href="../about.html">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></nav></header>
+<main class="dsw">
+<nav aria-label="Breadcrumb" class="crumb"><a href="../work.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">Alcanza Trade Desk design system</span></nav>
+<section class="hero">
+<p class="k">Alcanza Global Exim · Design system · 2026</p>
+<h1>Trade Desk design system</h1>
+<p class="lead">Tokens, components and reference screens for Alcanza’s export–import CRM. It is built on Ant Design v6 and themed with the Alcanza brand: Ink, Signal Red and Paper, in light and dark modes, with a mobile kit for Android.</p>
+<div class="facts"><div><span class="k">Base</span><p>Ant Design v6, themed through ConfigProvider</p></div><div><span class="k">Type</span><p>Montserrat for headings and figures, Inter for interface text</p></div><div><span class="k">Modes</span><p>Light, dark and mobile (Android 360 dp)</p></div><div><span class="k">Version</span><p>1.0 · 26 Nov 2026</p></div></div>
+</section>
+<figure class="herofig"><img src="../assets/images/ds/al-cover.webp" alt="Trade Desk design system cover" width="1600" height="960"><figcaption>The cover of the Figma library.</figcaption></figure>
+<nav class="jump" aria-label="On this page"><a href="#foundations">Foundations</a><a href="#components">Components</a><a href="#screens">Desktop screens</a><a href="#dark">Dark mode</a><a href="#mobile">Mobile</a></nav><section class="sec" id="foundations">
+<div class="sh"><p class="k">01 · Foundations</p><h2>Tokens first, mapped to Ant Design</h2><p>Colour is semantic, not decorative: canvas, surface, text and brand tokens, plus success, warning, error and info states. Every token maps to an Ant Design seed or map token, so the developers theme one ConfigProvider instead of overriding components one by one.</p></div>
+<div class="g2"><figure class="wide"><a href="../assets/images/ds/al-colour.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-colour.webp" alt="&lt;b&gt;Colour tokens" loading="lazy" width="1200" height="1094"></a><figcaption><b>Colour tokens.</b> Semantic roles for the light theme, with matching dark values.</figcaption></figure><figure class=""><a href="../assets/images/ds/al-type.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-type.webp" alt="&lt;b&gt;Typography" loading="lazy" width="760" height="734"></a><figcaption><b>Typography.</b> Montserrat for brand headings and figures, Inter for the interface, matching Ant Design’s 14/22 base.</figcaption></figure><figure class=""><a href="../assets/images/ds/al-spacing.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-spacing.webp" alt="&lt;b&gt;Spacing, radius, elevation" loading="lazy" width="548" height="528"></a><figcaption><b>Spacing, radius, elevation.</b> A 4 px base grid. Controls use radius 8 and cards radius 12.</figcaption></figure></div>
+</section>
+<section class="sec" id="components">
+<div class="sh"><p class="k">02 · Components</p><h2>A kit shaped around the trade desk</h2><p>Alongside the Ant Design set (general and layout, navigation, data entry, data display, feedback), there is a Trade Desk kit: a sidebar and rail, KPI cards with trend, an enquiry table row with hover and selected states, tags for deal status, and a shared icon set. Buttons come in four types, three states and two sizes.</p></div>
+<figure class="wide"><a href="../assets/images/ds/al-components.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-components.webp" alt="&lt;b&gt;Trade Desk components" loading="lazy" width="1604" height="1508"></a><figcaption><b>Trade Desk components.</b> Icons, buttons, tags, avatars, inputs, selects, tabs, KPI cards, table rows and the sidebar.</figcaption></figure>
+</section>
+<section class="sec" id="screens">
+<div class="sh"><p class="k">03 · Reference screens</p><h2>Built only from the library</h2><p>The reference screens are assembled entirely from library components. They show how the parts work together and give developers a target for each page. The data on them is sample data.</p></div>
+<div class="g2"><figure class="wide"><a href="../assets/images/ds/al-dash-light.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-dash-light.webp" alt="&lt;b&gt;Overview" loading="lazy" width="1440" height="1106"></a><figcaption><b>Overview.</b> KPIs, enquiries and wins over 12 months, follow-ups due and recent enquiries.</figcaption></figure><figure class=""><a href="../assets/images/ds/al-enquiries.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-enquiries.webp" alt="&lt;b&gt;Enquiries" loading="lazy" width="1440" height="863"></a><figcaption><b>Enquiries.</b> Tabs by stage, filters, and the enquiry table with a selected row.</figcaption></figure><figure class=""><a href="../assets/images/ds/al-newbuyer.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-newbuyer.webp" alt="&lt;b&gt;New buyer" loading="lazy" width="1440" height="1022"></a><figcaption><b>New buyer.</b> A sectioned form with a status summary and an inline tip.</figcaption></figure></div>
+</section>
+<section class="sec" id="dark">
+<div class="sh"><p class="k">04 · Dark mode</p><h2>Same components, second theme</h2><p>Dark mode is a token swap, not a redraw. The same screens switch theme by changing the algorithm and the brand tokens, so both modes stay in step as the product grows.</p></div>
+<figure class="wide"><a href="../assets/images/ds/al-dash-dark.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-dash-dark.webp" alt="&lt;b&gt;Overview in dark mode" loading="lazy" width="1440" height="1106"></a><figcaption><b>Overview in dark mode.</b> The same frame with the dark token set.</figcaption></figure>
+</section>
+<section class="sec" id="mobile">
+<div class="sh"><p class="k">05 · Mobile</p><h2>A mobile kit for the field</h2><p>For sales staff on the move, the system has an Android kit at 360 dp: status bar, app bars, bottom navigation, a floating action button, chips, section headers and KPI tiles. The mobile screens come in light and dark.</p></div>
+<div class="g1"><figure class=""><a href="../assets/images/ds/al-mobile-comp.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-mobile-comp.webp" alt="&lt;b&gt;Mobile components" loading="lazy" width="1600" height="752"></a><figcaption><b>Mobile components.</b> Android 360 dp.</figcaption></figure><figure class=""><a href="../assets/images/ds/al-mobile-light.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-mobile-light.webp" alt="&lt;b&gt;Mobile screens, light" loading="lazy" width="2400" height="641"></a><figcaption><b>Mobile screens, light.</b></figcaption></figure><figure class=""><a href="../assets/images/ds/al-mobile-dark.webp" target="_blank" rel="noopener" class="shot"><img src="../assets/images/ds/al-mobile-dark.webp" alt="&lt;b&gt;Mobile screens, dark" loading="lazy" width="2400" height="641"></a><figcaption><b>Mobile screens, dark.</b></figcaption></figure></div>
+</section>
+<p class="note">Screens and data are from the design library and use sample data. Click any image to open it at full size.</p>
+<div class="next"><a class="b bw" href="pro-rider-design-system.html">Next: Pro Rider design system →</a><a class="b bo" href="../work.html">All work</a></div>
+</main>
+<footer class="foot2"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="../work.html" class="on">Work</a><a href="../editorial.html">Editorial</a><a href="../book.html">Book</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></footer>
+</body>
+</html>
