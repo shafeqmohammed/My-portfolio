@@ -474,3 +474,4 @@ body::before{display:none}
 .ds-grid .app img{aspect-ratio:4/3;object-fit:cover;object-position:top}
 a.app{text-decoration:none;color:inherit}
 @media (max-width:900px){.ds-grid{grid-template-columns:1fr}}
+.app-grid.two{grid-template-columns:1fr 1fr}.app-grid.two .app img{aspect-ratio:16/10;object-fit:cover}@media (max-width:900px){.app-grid.two{grid-template-columns:1fr}}
