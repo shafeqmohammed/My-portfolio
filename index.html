@@ -14,14 +14,16 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/globe.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
+<div class="overview" aria-hidden="true"><span class="ov-name">Intro</span><b class="ov-n">01</b> / 06</div>
 
 <header class="nav">
 <a class="logo" href="index.html" aria-label="Shafeq Mohammed, home"><span class="mark">S</span><span>Shafeq <i>Mohammed</i></span></a>
@@ -33,23 +35,25 @@
 
 <main>
 <!-- HERO: personal intro -->
-<section class="wrap me">
+<section class="wrap me" data-ov="Intro">
 <div class="me-copy">
-<p class="eyebrow reveal"><span class="live"></span>Portfolio · Dubai, UAE</p>
+<p class="eyebrow reveal"><span class="live"></span>Portfolio · Dubai, UAE · <span class="clock">--:--</span> GST</p>
 <p class="hello reveal">Hi, I’m</p>
 <h1 class="name reveal">Shafeq<br><em>Mohammed</em></h1>
 <p class="role reveal">UX Lead, AI Infrastructure Platforms at <b>Armada</b>. I make complex technology clear, and build the teams and practices that keep it that way.</p>
 <div class="cta-row reveal"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="contact.html">Get in touch</a></div>
+</div>
+<div class="globe-wrap reveal" aria-hidden="true">
+<canvas class="globe" width="720" height="720"></canvas>
+<div class="g-pin"><span class="live"></span>Dubai · <b class="clock">--:--</b> GST</div>
+<div class="g-chip g-c1"><small>Now</small>UX Lead · Armada</div>
+<div class="g-chip g-c2"><small>Status</small>Open to Head of Design conversations</div>
+</div>
 <dl class="facts reveal">
 <div><dt>Now</dt><dd>UX Lead · Armada</dd></div>
 <div><dt>Before</dt><dd>Design team lead · Nathan Digital</dd></div>
 <div><dt>Focus</dt><dd>AI infrastructure · Design systems · Leadership</dd></div>
 </dl>
-</div>
-<figure class="me-photo reveal">
-<img src="assets/images/portrait-bw.jpg" alt="Shafeq Mohammed, black and white portrait" width="1200" height="1500">
-<figcaption><span class="live"></span>Open to Head of Design conversations</figcaption>
-</figure>
 </section>
 
 <!-- TICKER -->
@@ -59,7 +63,7 @@
 </div></div>
 
 <!-- SELECTED WORK -->
-<section class="wrap sec" id="work">
+<section class="wrap sec" id="work" data-ov="Work">
 <div class="sec-head row-head reveal"><div><p class="eyebrow">01 — Selected work</p><h2 class="h2">Projects I’ve <em>led and shaped.</em></h2></div><a class="link" href="work.html">All 10 projects →</a></div>
 
 <div class="projects">
@@ -93,9 +97,9 @@
 </section>
 
 <!-- ABOUT -->
-<section class="wrap sec">
+<section class="wrap sec" data-ov="About">
 <div class="about reveal">
-<figure class="a-photo"><img src="assets/images/speaking-armada.jpg" alt="Shafeq speaking to the Armada team" loading="lazy" width="754" height="1048"></figure>
+<figure class="a-photo"><img src="assets/images/portrait-bw.jpg" alt="Shafeq Mohammed, black and white portrait" loading="lazy" width="1200" height="1500"></figure>
 <div>
 <p class="eyebrow">02 — About me</p>
 <h2 class="h2">Building design practices, <em>not just interfaces.</em></h2>
@@ -111,7 +115,7 @@
 </section>
 
 <!-- APPROACH -->
-<section class="manifesto">
+<section class="manifesto" data-ov="Approach">
 <div class="wrap">
 <p class="eyebrow reveal">03 — How I work</p>
 <p class="quote reveal">Good product design <em>reduces uncertainty</em> and helps people take the right action with confidence.</p>
@@ -124,7 +128,7 @@
 </section>
 
 <!-- WRITING + BOOK -->
-<section class="wrap sec">
+<section class="wrap sec" data-ov="Writing">
 <div class="sec-head row-head reveal"><div><p class="eyebrow">04 — Writing</p><h2 class="h2">Thoughts <em>beyond the interface.</em></h2></div><a class="link" href="editorial.html">All articles →</a></div>
 <div class="posts">
 <a class="post reveal" href="article.html"><span class="tag">UX foundations</span><h3>Beyond the Interface: What Product Design Really Solves</h3><span class="meta">Essay · 5 min read</span></a>
@@ -138,6 +142,7 @@
 <section class="sec beyond">
 <div class="wrap sec-head reveal"><p class="eyebrow">05 — Beyond work</p><h2 class="h2">Usually with a camera, <em>somewhere new.</em></h2></div>
 <div class="strip" aria-label="Personal photos">
+<img src="assets/images/speaking-armada.jpg" alt="Shafeq speaking to the Armada team" loading="lazy">
 <img src="assets/images/gallery-square.jpg" alt="Shafeq with a camera in a historic square" loading="lazy">
 <img src="assets/images/gallery-bench.jpg" alt="Shafeq sitting on a bench holding a camera" loading="lazy">
 <img src="assets/images/portrait-home.jpg" class="wide" alt="Shafeq looking out over the clouds" loading="lazy">
@@ -147,7 +152,7 @@
 </section>
 
 <!-- CONTACT -->
-<section class="finale">
+<section class="finale" data-ov="Contact">
 <p class="eyebrow">06 — Contact</p>
 <a class="giant" href="contact.html">Let’s work <em>together.</em></a>
 <p class="lede">Hiring for a design leadership role, or building a complex product? I’d like to hear about it.</p>

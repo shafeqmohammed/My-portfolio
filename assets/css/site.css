@@ -1,6 +1,6 @@
-/* Shafeq Mohammed — "Obsidian & Ivory": cinematic black, ivory type, champagne accent. */
-:root{--bg:#000;--bg2:#0a0a0b;--line:rgba(244,239,230,.12);--tx:#f4efe6;--tx2:#a8a29a;--tx3:#77716a;--gold:#d9c3a0;--blue:#7ea2ff;
---serif:'Instrument Serif',Georgia,serif;--sans:'Inter Tight',ui-sans-serif,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+/* Shafeq Mohammed — night-globe theme. Fonts: DM Sans + DM Serif Display + DM Mono. */
+:root{--bg:#030608;--bg2:#070c12;--line:rgba(244,239,230,.12);--tx:#f4efe6;--tx2:#a8a29a;--tx3:#77716a;--gold:#d9c3a0;--blue:#7ea2ff;
+--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',ui-sans-serif,system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -192,3 +192,30 @@ em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);
 .finale .lede{margin:28px auto 36px}
 @media (max-width:1000px){.me{grid-template-columns:1fr;gap:48px}.me-photo{max-width:520px}.projects{grid-template-columns:1fr}.about{grid-template-columns:1fr;gap:48px}.a-photo{max-width:480px}}
 @media (max-width:700px){.me{padding-top:120px}.facts{grid-template-columns:1fr}.facts div{padding:14px 0;border-bottom:1px solid var(--line)}.p-shot{padding:12px 12px 0}.p-info h3{font-size:22px}.more-list a{grid-template-columns:36px 1fr 24px}.more-list i{display:none}.strip img{height:300px;width:240px}.strip img.wide{width:420px}}
+
+/* ---- globe theme ---- */
+body{background:radial-gradient(1200px 700px at 75% -10%,rgba(60,100,200,.14),transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(160,190,255,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.name,.display,.h2,.h3{letter-spacing:-.035em}
+.name{font-weight:600}.name em,.h2 em,.h3 em{letter-spacing:-.01em}
+.globe-wrap{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:end}
+.globe{width:100%;height:100%;display:block}
+.g-pin,.g-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(6,12,20,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;white-space:nowrap}
+.g-pin{left:50%;bottom:4%;transform:translateX(-50%);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--tx2)}
+.g-pin b{color:var(--tx);font-weight:500}
+.g-chip{flex-direction:column;align-items:flex-start;gap:2px;border-radius:14px;padding:10px 14px}
+.g-chip small{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.g-c1{top:12%;left:-2%}.g-c2{top:58%;right:-4%}
+.overview{position:fixed;right:24px;bottom:24px;z-index:60;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);padding:9px 14px;border-radius:999px;background:rgba(6,12,20,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--line)}
+.overview .ov-name{color:var(--tx2);margin-right:10px}.overview b{color:var(--gold);font-weight:500}
+.me{align-items:center}
+.manifesto{background:radial-gradient(900px 500px at 50% 0%,rgba(90,140,255,.10),transparent 70%),var(--bg2)}
+@media (max-width:1000px){.globe-wrap{justify-self:center;max-width:520px}}
+@media (max-width:700px){.overview{display:none}.g-c1{left:0;top:4%}.g-c2{right:0;top:auto;bottom:16%}.g-chip{font-size:12px}}
+.me{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px}
+.name{font-size:clamp(56px,8.2vw,132px)}
+.globe-wrap{max-width:none;width:118%;margin:-40px -12% 0 0}
+.me .facts{grid-column:1/-1;margin-top:24px}
+@media (max-width:1000px){.globe-wrap{width:100%;margin:0 auto;max-width:560px}.me .facts{grid-column:auto}}
+@media (max-width:1000px){.me{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:700px){.me .eyebrow{flex-wrap:wrap;font-size:11px;letter-spacing:.1em}.globe-wrap{width:100%;margin:0}.g-c2{white-space:normal;max-width:220px}}

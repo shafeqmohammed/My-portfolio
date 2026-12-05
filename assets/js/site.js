@@ -22,3 +22,11 @@
   addEventListener('scroll', () => { if (!on) { on = true; requestAnimationFrame(tick); } }, { passive: true });
   addEventListener('resize', tick); tick();
 })();
+// Section indicator ("01 / 06")
+(() => {
+  const ov = document.querySelector('.overview'); if (!ov) return;
+  const secs = [...document.querySelectorAll('[data-ov]')];
+  ov.lastChild.textContent = ' / ' + String(secs.length).padStart(2, '0');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = secs.indexOf(e.target); ov.querySelector('.ov-n').textContent = String(i + 1).padStart(2, '0'); ov.querySelector('.ov-name').textContent = e.target.dataset.ov; } }), { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => io.observe(s));
+})();
