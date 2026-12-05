@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond the Interface — Editorial</title>
 <meta name="description" content="A beautiful interface can still be a bad product. The real test is whether people understand what to do, know what happens next and can recover when something goes wrong.">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Beyond the Interface — Editorial">
 <meta property="og:description" content="A beautiful interface can still be a bad product. The real test is whether people understand what to do, know what happens next and can recover when something goes wrong.">
@@ -13,104 +15,101 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#05070c}
-a{color:#f2f3f5;text-decoration:none;transition:color 120ms ease-out}a:hover{color:#8ab4ff}
-a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
+body{margin:0;background:var(--bg)}
+a{color:var(--tx);text-decoration:none;transition:color 120ms ease-out}a:hover{color:var(--accent2)}
+a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 .w{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box}
-.k{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc}
-.m{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:18px;color:#a9afbc}
-.nl{font-size:13px;line-height:18px;color:#a9afbc;padding:12px 2px}.nl:hover,.nl.on{color:#f2f3f5}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:Geist,sans-serif;font-size:13px;font-weight:500;border:0;box-sizing:border-box}
-.bo{background:transparent;color:#f2f3f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.42)}.bo:hover{color:#f2f3f5;background:rgba(255,255,255,0.08)}
-.hr{box-shadow:inset 0 1px 0 rgba(255,255,255,0.10)}
-.gl{background:rgba(26,29,37,0.55);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),inset 0 0 0 1px rgba(255,255,255,0.10)}
+.k{font-family:var(--mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3)}
+.m{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--tx3)}
+.nl{font-size:13px;line-height:18px;color:var(--tx3);padding:12px 2px}.nl:hover,.nl.on{color:var(--tx)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:var(--sans);font-size:13px;font-weight:500;border:0;box-sizing:border-box}
+.bo{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.42)}.bo:hover{color:var(--tx);background:rgba(var(--fg),0.08)}
+.hr{box-shadow:inset 0 1px 0 rgba(var(--fg),0.10)}
+.gl{background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(var(--fg),0.12),inset 0 0 0 1px rgba(var(--fg),0.10)}
 .read{max-width:680px;margin:0 auto}
 .read h2{margin:64px 0 20px;font-size:32px;line-height:38px;font-weight:500;letter-spacing:-0.03em}
-.read p{margin:0 0 22px;font-size:18px;line-height:30px;letter-spacing:-0.01em;color:#c9cdd6}
-.read li{font-size:18px;line-height:30px;color:#c9cdd6;margin-bottom:10px}
-.read strong{color:#f2f3f5;font-weight:500}
+.read p{margin:0 0 22px;font-size:18px;line-height:30px;letter-spacing:-0.01em;color:var(--tx2)}
+.read li{font-size:18px;line-height:30px;color:var(--tx2);margin-bottom:10px}
+.read strong{color:var(--tx);font-weight:500}
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr) 200px;gap:48px;align-items:start}
-.toc a{display:block;font-size:13px;line-height:18px;color:#a9afbc;padding:6px 0}.toc a:hover{color:#f2f3f5}
+.toc a{display:block;font-size:13px;line-height:18px;color:var(--tx3);padding:6px 0}.toc a:hover{color:var(--tx)}
 @media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.toc,.side{display:none}}
 @media (max-width:900px){.w{padding:0 16px}.h1{font-size:44px!important;line-height:48px!important}}
 /*visuals*/
-.frame{border-radius:14px;overflow:hidden;background:#11141b;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
-.frame .fb{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#161a22;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.08)}
-.frame .fb i{width:10px;height:10px;border-radius:50%;background:#2c313c;flex:none}
-.frame .fb span{margin:0 auto;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8a92a3;background:#0e1117;padding:3px 12px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.frame{border-radius:14px;overflow:hidden;background:var(--card2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
+.frame .fb{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--card2);box-shadow:inset 0 -1px 0 rgba(var(--fg),0.08)}
+.frame .fb i{width:10px;height:10px;border-radius:50%;background:var(--card3);flex:none}
+.frame .fb span{margin:0 auto;font-family:var(--mono);font-size:11px;line-height:16px;color:var(--tx4);background:var(--card);padding:3px 12px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
 .frame img{display:block;width:100%;height:auto}
-.stage{position:relative;border-radius:28px;padding:56px 56px 0;overflow:hidden;background:radial-gradient(700px 380px at 50% 0%,rgba(38,112,255,0.24),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.stage{position:relative;border-radius:28px;padding:56px 56px 0;overflow:hidden;background:radial-gradient(700px 380px at 50% 0%,rgba(38,112,255,0.24),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .stage .frame{border-radius:14px 14px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
-.kpi{padding-top:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.14)}
-.kpi b{display:block;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.035em;color:#f2f3f5}
-.kpi b em{font-style:normal;color:#4b8dff}
-.kpi span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:#a9afbc}
-.dg{margin:8px 0 40px;padding:28px;border-radius:20px;background:#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.dg h3{margin:0 0 4px;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-0.01em;color:#f2f3f5}
-.dg .dk{font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#8ab4ff;margin-bottom:10px}
-.dg .dc{margin:20px 0 0;font-family:'Geist Mono',monospace;font-size:12px;line-height:18px;color:#a9afbc}
-.dg .dd{margin:0 0 22px;font-size:14px;line-height:22px;color:#a9afbc}
+.kpi{padding-top:18px;box-shadow:inset 0 1px 0 rgba(var(--fg),0.14)}
+.kpi b{display:block;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.035em;color:var(--tx)}
+.kpi b em{font-style:normal;color:var(--accent)}
+.kpi span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:var(--tx3)}
+.dg{margin:8px 0 40px;padding:28px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
+.dg h3{margin:0 0 4px;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-0.01em;color:var(--tx)}
+.dg .dk{font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+.dg .dc{margin:20px 0 0;font-family:var(--mono);font-size:12px;line-height:18px;color:var(--tx3)}
+.dg .dd{margin:0 0 22px;font-size:14px;line-height:22px;color:var(--tx3)}
 .fl{display:flex;align-items:stretch}
-.fn{flex:1 1 0;min-width:0;padding:12px 12px 13px;border-radius:12px;background:#11151d;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:4px}
-.fn small{font-family:'Geist Mono',monospace;font-size:10.5px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#7c8496}
-.fn b{font-size:13.5px;line-height:19px;font-weight:500;color:#f2f3f5}
-.fn span{font-size:12px;line-height:17px;color:#a9afbc}
-.fn.ac{background:rgba(75,141,255,0.10);box-shadow:inset 0 0 0 1px rgba(75,141,255,0.75)}
-.fn.ac small{color:#8ab4ff}
-.fn.ok{box-shadow:inset 0 0 0 1px rgba(111,220,156,0.55)}.fn.ok small{color:#6fdc9c}
-.fn.wn{box-shadow:inset 0 0 0 1px rgba(245,201,106,0.6);background:rgba(245,201,106,0.05)}.fn.wn small{color:#f5c96a}
-.fn.ds{box-shadow:none;outline:1.5px dashed rgba(169,175,188,0.6);outline-offset:-1.5px;background:transparent}
-.ar{flex:none;width:30px;display:flex;align-items:center;justify-content:center;color:#4b8dff}
+.fn{flex:1 1 0;min-width:0;padding:12px 12px 13px;border-radius:12px;background:var(--card2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.12);display:flex;flex-direction:column;gap:4px}
+.fn small{font-family:var(--mono);font-size:10.5px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--tx4)}
+.fn b{font-size:13.5px;line-height:19px;font-weight:500;color:var(--tx)}
+.fn span{font-size:12px;line-height:17px;color:var(--tx3)}
+.fn.ac{background:rgba(var(--accent-rgb),0.10);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.75)}
+.fn.ac small{color:var(--accent2)}
+.fn.ok{box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),0.55)}.fn.ok small{color:var(--ok)}
+.fn.wn{box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),0.6);background:rgba(var(--warn-rgb),0.05)}.fn.wn small{color:var(--warn)}
+.fn.ds{box-shadow:none;outline:1.5px dashed rgba(var(--fg),.4);outline-offset:-1.5px;background:transparent}
+.ar{flex:none;width:30px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .ln{display:grid;align-items:center}
 .ln .col{display:flex;flex-direction:column;gap:10px}
 .tr{display:flex;flex-direction:column;align-items:center}
 .tr .root{min-width:200px;text-align:center;align-items:center}
-.tr .stem{width:1.5px;height:22px;background:rgba(75,141,255,0.6)}
+.tr .stem{width:1.5px;height:22px;background:rgba(var(--accent-rgb),0.6)}
 .tr .kids{align-self:stretch;display:grid;gap:10px;padding-top:22px;position:relative}
-.tr .kids::before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1.5px;background:rgba(75,141,255,0.6)}
+.tr .kids::before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1.5px;background:rgba(var(--accent-rgb),0.6)}
 .tr .kids>.fn{position:relative}
-.tr .kids>.fn::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:22px;background:rgba(75,141,255,0.6)}
+.tr .kids>.fn::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:22px;background:rgba(var(--accent-rgb),0.6)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.chips em{font-style:normal;font-size:11px;line-height:16px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.06);color:#c9cdd6}
+.chips em{font-style:normal;font-size:11px;line-height:16px;padding:2px 7px;border-radius:6px;background:rgba(var(--fg),0.06);color:var(--tx2)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.25fr) 30px 92px;align-items:center;row-gap:10px}
 .pr .bd{justify-self:start}
 .prr{display:contents}
-.nest{border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.16)}
+.nest{border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(var(--fg),0.16)}
 .nest>.k{margin-bottom:12px}
 .nest .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ten{border-radius:12px;padding:14px;background:rgba(75,141,255,0.06);box-shadow:inset 0 0 0 1.5px rgba(75,141,255,0.6)}
+.ten{border-radius:12px;padding:14px;background:rgba(var(--accent-rgb),0.06);box-shadow:inset 0 0 0 1.5px rgba(var(--accent-rgb),0.6)}
 .ten b{display:block;font-size:13.5px;font-weight:500;margin-bottom:10px}
 .ten .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ten .row3 span{font-size:11.5px;line-height:16px;text-align:center;padding:7px 4px;border-radius:8px;background:#11151d;color:#c9cdd6;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.ten .row3 span{font-size:11.5px;line-height:16px;text-align:center;padding:7px 4px;border-radius:8px;background:var(--card2);color:var(--tx2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
 .shots figure{margin:0}.shots .wide{grid-column:1/-1}
-.shots figcaption{margin-top:14px;font-size:14px;line-height:22px;color:#a9afbc}
-.shots figcaption b{color:#f2f3f5;font-weight:500}
+.shots figcaption{margin-top:14px;font-size:14px;line-height:22px;color:var(--tx3)}
+.shots figcaption b{color:var(--tx);font-weight:500}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:32px;line-height:36px}.stage{padding:24px 16px 0;border-radius:20px}.shots{grid-template-columns:minmax(0,1fr)}.dg{padding:20px 16px}}
 @media (max-width:700px){.fl,.ln{display:flex;flex-direction:column;align-items:stretch}.ar{width:auto;height:26px}.ar svg{transform:rotate(90deg)}.tr .kids{grid-template-columns:minmax(0,1fr)!important;padding-top:0}.tr .kids::before,.tr .kids>.fn::before{display:none}.tr .stem{height:14px}.pr{display:flex;flex-direction:column;gap:14px}.prr{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);row-gap:8px;align-items:center}.prr .ar{width:22px;height:auto}.prr .ar svg{transform:none}.prr>:nth-child(4){display:none}.prr .bd{grid-column:1/-1}.nest .two,.ten .row3{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="assets/css/theme.css">
+<script src="assets/js/theme.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<div style="min-height: 100vh; font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #f2f3f5; background: radial-gradient(1100px 620px at 50% -10%, rgba(38,112,255,0.18), transparent 65%), #05070c">
+<div style="min-height: 100vh; font-family:var(--sans); color: var(--tx); background: radial-gradient(1100px 620px at 50% -10%, rgba(38,112,255,0.18), transparent 65%), var(--bg)">
 
-<header class="w" style="padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<a href="index.html" style="font-size: 15px; font-weight: 600; letter-spacing: -0.02em">Shafeq<span style="color: #4b8dff">.</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
-<a class="nl" href="work.html">Work</a><a class="nl on" href="editorial.html">Editorial</a><a class="nl" href="book.html">Book</a><a class="nl" href="about.html">About</a><a class="b bo" href="contact.html" style="height: 40px">Contact</a>
-</nav>
-</header>
+<header class="nav"><a class="logo" href="index.html">Shafeq Mohammed</a><nav aria-label="Main"><a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></nav></header>
 
 <section class="w" style="padding-top: 64px; text-align: center">
-<nav aria-label="Breadcrumb" class="m" style="display: flex; justify-content: center; gap: 8px; margin-bottom: 40px"><a href="editorial.html" style="color: #a9afbc">Editorial</a><span aria-hidden="true">/</span><span style="color: #f2f3f5">UX foundations</span></nav>
+<nav aria-label="Breadcrumb" class="m" style="display: flex; justify-content: center; gap: 8px; margin-bottom: 40px"><a href="editorial.html" style="color: var(--tx3)">Editorial</a><span aria-hidden="true">/</span><span style="color: var(--tx)">UX foundations</span></nav>
 <div class="k" style="margin-bottom: 24px">Article 01 · UX foundations</div>
 <h1 class="h1" style="margin: 0 auto; max-width: 920px; font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.04em">Beyond the Interface: What Product Design Really Solves</h1>
-<p style="margin: 28px auto 0; max-width: 640px; font-size: 20px; line-height: 30px; color: #a9afbc">A beautiful interface can still be a bad product. The real test is whether people understand what to do, know what happens next and can recover when something goes wrong.</p>
+<p style="margin: 28px auto 0; max-width: 640px; font-size: 20px; line-height: 30px; color: var(--tx3)">A beautiful interface can still be a bad product. The real test is whether people understand what to do, know what happens next and can recover when something goes wrong.</p>
 <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 32px">
-<img loading="lazy" decoding="async" src="assets/images/portrait-blazer.jpg" alt="" style="width: 40px; height: 40px; border-radius: 9999px; object-fit: cover; object-position: center 20%; background: #0a0d13; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10)">
+<img loading="lazy" decoding="async" src="assets/images/portrait-blazer.jpg" alt="" style="width: 40px; height: 40px; border-radius: 9999px; object-fit: cover; object-position: center 20%; background: var(--card); box-shadow: inset 0 0 0 1px rgba(var(--fg),0.10)">
 <span style="font-size: 14px">Shafeq</span><span class="m">· 5 min read</span>
 </div>
 </section>
@@ -143,8 +142,8 @@ a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
 <figure class="gl" style="margin: 40px 0; border-radius: 20px; padding: 28px">
 <div class="k" style="margin-bottom: 16px">Interface quality vs. experience quality</div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; font-size: 15px; line-height: 24px">
-<div><div style="color: #a9afbc; margin-bottom: 8px">Interface asks</div><div>Is it consistent?<br>Is it on-brand?<br>Is it polished?</div></div>
-<div><div style="color: #8ab4ff; margin-bottom: 8px">Experience asks</div><div>Is the next action obvious?<br>Does the system explain itself?<br>Can people recover?</div></div>
+<div><div style="color: var(--tx3); margin-bottom: 8px">Interface asks</div><div>Is it consistent?<br>Is it on-brand?<br>Is it polished?</div></div>
+<div><div style="color: var(--accent2); margin-bottom: 8px">Experience asks</div><div>Is the next action obvious?<br>Does the system explain itself?<br>Can people recover?</div></div>
 </div>
 </figure>
 
@@ -153,8 +152,8 @@ a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
 <p>That is a good visualisation, not a good experience. The improvement is not more polish. It is a clear state vocabulary, alerts ranked by impact, and a single obvious next action.</p>
 <!--v:start--><figure style="margin: 40px 0"><div class="shots" style="grid-template-columns:minmax(0,1fr);gap:28px"><figure><div class="frame"><div class="fb" aria-hidden="true"><i></i><i></i><i></i><span>Before · six panels, no state</span></div><img loading="lazy" decoding="async" src="assets/images/screens/article-before.webp" width="2400" height="1200" alt="Fleet dashboard with six line charts and no indication of which device is offline"></div><figcaption><b>Before.</b> Every chart is well made, but the offline device is hidden somewhere in six panels.</figcaption></figure><figure><div class="frame"><div class="fb" aria-hidden="true"><i></i><i></i><i></i><span>After · state, impact, next action</span></div><img loading="lazy" decoding="async" src="assets/images/screens/article-after.webp" width="2400" height="1200" alt="Fleet view with a clear outage alert, state counts and a list ranked by impact with a next action per device"></div><figcaption><b>After.</b> A clear state vocabulary, problems ranked by impact, and one obvious next action.</figcaption></figure></div><figcaption class="m" style="margin-top: 16px">Hypothetical example, drawn for this article.</figcaption></figure><!--v:end-->
 
-<blockquote style="margin: 48px 0; padding-left: 24px; box-shadow: inset 2px 0 0 #4b8dff">
-<p style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 500; letter-spacing: -0.025em; color: #f2f3f5">Good product design is about reducing uncertainty — and helping people take the right action with confidence.</p>
+<blockquote style="margin: 48px 0; padding-left: 24px; box-shadow: inset 2px 0 0 var(--accent)">
+<p style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 500; letter-spacing: -0.025em; color: var(--tx)">Good product design is about reducing uncertainty — and helping people take the right action with confidence.</p>
 </blockquote>
 
 <h2 id="view">My perspective</h2>
@@ -173,7 +172,7 @@ a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
 
 <h2 id="refs">References</h2>
 <p class="m" style="font-size: 13px; line-height: 22px">Nielsen, J. — 10 Usability Heuristics for User Interface Design, Nielsen Norman Group.<br>W3C Web Accessibility Initiative — Web Content Accessibility Guidelines (WCAG) 2.2.</p>
-<p style="margin-top: 32px">What makes you trust a product? <a href="contact.html" style="color: #8ab4ff">Tell me</a>.</p>
+<p style="margin-top: 32px">What makes you trust a product? <a href="contact.html" style="color: var(--accent2)">Tell me</a>.</p>
 </article>
 
 <aside class="side" style="padding-top: 64px">
@@ -193,9 +192,7 @@ a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
 </div>
 </section>
 
-<footer class="w" style="padding-top: 120px; padding-bottom: 48px">
-<div class="hr" style="padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 13px; line-height: 18px; color: #a9afbc"><span>© 2026 Shafeq · Dubai, UAE</span><div style="display: flex; gap: 24px"><a href="editorial.html" style="color: #a9afbc">Editorial</a><a href="editorial.html" style="color: #a9afbc">RSS</a></div></div>
-</footer>
+<footer class="foot2"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></footer>
 </div>
 </body>
 </html>

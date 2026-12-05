@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About — Shafeq</title>
 <meta name="description" content="About Shafeq: product design leadership, enterprise platforms, AI infrastructure and design systems.">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About — Shafeq">
 <meta property="og:description" content="About Shafeq: product design leadership, enterprise platforms, AI infrastructure and design systems.">
@@ -13,42 +15,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#05070c}
-a{color:#f2f3f5;text-decoration:none;transition:color 120ms ease-out}a:hover{color:#8ab4ff}
-a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
+body{margin:0;background:var(--bg)}
+a{color:var(--tx);text-decoration:none;transition:color 120ms ease-out}a:hover{color:var(--accent2)}
+a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 .w{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box}
-.k{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc}
-.m{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:18px;color:#a9afbc}
-.nl{font-size:13px;line-height:18px;color:#a9afbc;padding:12px 2px}.nl:hover,.nl.on{color:#f2f3f5}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:Geist,sans-serif;font-size:13px;font-weight:500;border:0;box-sizing:border-box}
-.bw{background:#f3f4f6;color:#0b0e14}.bw:hover{color:#0b0e14;background:#ffffff}
-.bo{background:transparent;color:#f2f3f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.42)}.bo:hover{color:#f2f3f5;background:rgba(255,255,255,0.08)}
-.hr{box-shadow:inset 0 1px 0 rgba(255,255,255,0.10)}
-.st{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(500px 360px at 50% 20%,rgba(38,112,255,0.22),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.k{font-family:var(--mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3)}
+.m{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--tx3)}
+.nl{font-size:13px;line-height:18px;color:var(--tx3);padding:12px 2px}.nl:hover,.nl.on{color:var(--tx)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:var(--sans);font-size:13px;font-weight:500;border:0;box-sizing:border-box}
+.bw{background:var(--tx);color:var(--card)}.bw:hover{color:var(--card);background:var(--tx);opacity:.85}
+.bo{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.42)}.bo:hover{color:var(--tx);background:rgba(var(--fg),0.08)}
+.hr{box-shadow:inset 0 1px 0 rgba(var(--fg),0.10)}
+.st{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(500px 360px at 50% 20%,rgba(38,112,255,0.22),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
 .ex{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:32px 0}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.ph{color:#f5c96a}
+.ph{color:var(--warn)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-.gal figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.gal figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 500ms ease-out}
 .gal figure:hover img{transform:scale(1.05)}
 @media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure{height:240px!important;margin-top:0!important}}
 @media (max-width:900px){.w{padding:0 16px}.hero,.ex,.g4{grid-template-columns:minmax(0,1fr)}.h1{font-size:44px!important;line-height:48px!important}}
 </style>
+<link rel="stylesheet" href="assets/css/theme.css">
+<script src="assets/js/theme.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<div style="min-height: 100vh; font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #f2f3f5; background: radial-gradient(1100px 620px at 15% -10%, rgba(38,112,255,0.20), transparent 65%), #05070c">
+<div style="min-height: 100vh; font-family:var(--sans); color: var(--tx); background: radial-gradient(1100px 620px at 15% -10%, rgba(38,112,255,0.20), transparent 65%), var(--bg)">
 
-<header class="w" style="padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<a href="index.html" style="font-size: 15px; font-weight: 600; letter-spacing: -0.02em">Shafeq<span style="color: #4b8dff">.</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
-<a class="nl" href="work.html">Work</a><a class="nl" href="editorial.html">Editorial</a><a class="nl" href="book.html">Book</a><a class="nl on" href="about.html" aria-current="page">About</a><a class="b bo" href="contact.html" style="height: 40px">Contact</a>
-</nav>
-</header>
+<header class="nav"><a class="logo" href="index.html">Shafeq Mohammed</a><nav aria-label="Main"><a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html" class="on">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></nav></header>
 
 <section class="w" style="padding-top: 64px">
 <div class="hero">
@@ -56,9 +55,9 @@ a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
 <div>
 <div class="k" style="margin-bottom: 24px">About</div>
 <h1 class="h1" style="margin: 0; font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.04em">Building design practices, not just interfaces.</h1>
-<p style="margin: 32px 0 0; font-size: 20px; line-height: 30px; color: #f2f3f5">I turn complex technology into clear, scalable product experiences.</p>
-<p style="margin: 20px 0 0; font-size: 17px; line-height: 28px; color: #a9afbc">At Armada I lead design across six AI-infrastructure product areas and own the design system, the pipeline from design to code, and the team’s AI-assisted design and review practice. Before that I led a distributed team of 19 designers and front-end developers at Nathan Digital in Dubai.</p>
-<p style="margin: 20px 0 0; font-size: 17px; line-height: 28px; color: #a9afbc">I work closely with product management, engineering and leadership. I model how a system really works before designing its interface, set priorities with evidence, and invest in what the whole team reuses: standards, systems and tools. I work hands-on with code, APIs and AI tools such as Claude, so ideas reach a testable state in days, not weeks.</p>
+<p style="margin: 32px 0 0; font-size: 20px; line-height: 30px; color: var(--tx)">I turn complex technology into clear, scalable product experiences.</p>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 28px; color: var(--tx3)">At Armada I lead design across six AI-infrastructure product areas and own the design system, the pipeline from design to code, and the team’s AI-assisted design and review practice. Before that I led a distributed team of 19 designers and front-end developers at Nathan Digital in Dubai.</p>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 28px; color: var(--tx3)">I work closely with product management, engineering and leadership. I model how a system really works before designing its interface, set priorities with evidence, and invest in what the whole team reuses: standards, systems and tools. I work hands-on with code, APIs and AI tools such as Claude, so ideas reach a testable state in days, not weeks.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
 <a class="b bw" href="https://www.linkedin.com/in/shafeq-mohammed-88122023/" rel="me noopener" target="_blank">View LinkedIn</a>
 <a class="b bo" href="contact.html">Get in touch</a>
@@ -83,34 +82,32 @@ a:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
 <div class="k" style="margin-bottom: 8px">Experience</div>
 <div class="ex hr">
 <div><div style="font-size: 17px; font-weight: 500">Armada.ai</div><div class="m" style="margin-top: 4px">Dubai, UAE</div></div>
-<div><div style="font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.025em">UX Lead, AI Infrastructure Platforms</div><p style="margin: 12px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">I set the design direction for six product areas: Bridge (GPU orchestration, billing and access control), Sovereign AI Grid, the Connectivity Module, the Leviathan digital twin, Atlas and OpsSafety. I own the design system and the pipeline from design to code, and I introduced AI-assisted design and review practices across the team.</p><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 13px"><a href="work/bridge.html" style="color: #8ab4ff">Bridge →</a><a href="work/sovereign-ai.html" style="color: #8ab4ff">Sovereign AI →</a><a href="work/fleet-operations.html" style="color: #8ab4ff">Fleet operations →</a></div></div>
+<div><div style="font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.025em">UX Lead, AI Infrastructure Platforms</div><p style="margin: 12px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">I set the design direction for six product areas: Bridge (GPU orchestration, billing and access control), Sovereign AI Grid, the Connectivity Module, the Leviathan digital twin, Atlas and OpsSafety. I own the design system and the pipeline from design to code, and I introduced AI-assisted design and review practices across the team.</p><div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-size: 13px"><a href="work/bridge.html" style="color: var(--accent2)">Bridge →</a><a href="work/sovereign-ai.html" style="color: var(--accent2)">Sovereign AI →</a><a href="work/fleet-operations.html" style="color: var(--accent2)">Fleet operations →</a></div></div>
 </div>
-<div class="ex hr" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.10)">
+<div class="ex hr" style="box-shadow: inset 0 1px 0 rgba(var(--fg),0.10), inset 0 -1px 0 rgba(var(--fg),0.10)">
 <div><div style="font-size: 17px; font-weight: 500">Nathan Digital, Dubai</div><div class="m" style="margin-top: 4px">Dubai, UAE</div></div>
-<div><div style="font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.025em">Design team lead</div><p style="margin: 12px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Led a distributed team of 19 designers and front-end developers — standards, delivery, stakeholder management and design culture.</p><div style="margin-top: 16px; font-size: 13px"><a href="work/nathan-digital.html" style="color: #8ab4ff">Leadership case study →</a></div></div>
+<div><div style="font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.025em">Design team lead</div><p style="margin: 12px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Led a distributed team of 19 designers and front-end developers — standards, delivery, stakeholder management and design culture.</p><div style="margin-top: 16px; font-size: 13px"><a href="work/nathan-digital.html" style="color: var(--accent2)">Leadership case study →</a></div></div>
 </div>
 </section>
 
 <section class="w" style="padding-top: 160px">
 <div class="k" style="margin-bottom: 32px">How I lead</div>
 <div class="g4">
-<div class="hr" style="padding-top: 20px"><div class="m" style="color: #4b8dff; margin-bottom: 12px">01</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Model the system first</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #a9afbc">Work out how the platform really works (tenants, nodes, providers, states) before deciding what the interface should be.</p></div>
-<div class="hr" style="padding-top: 20px"><div class="m" style="color: #4b8dff; margin-bottom: 12px">02</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Decide with evidence</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #a9afbc">Product analytics, technical research and audits set priorities, shared as clear recommendations.</p></div>
-<div class="hr" style="padding-top: 20px"><div class="m" style="color: #4b8dff; margin-bottom: 12px">03</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Build leverage, not one-offs</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #a9afbc">Invest in what the whole team reuses: design system, token pipeline, notification framework, design QA and AI tools.</p></div>
-<div class="hr" style="padding-top: 20px"><div class="m" style="color: #4b8dff; margin-bottom: 12px">04</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Culture, not just teams</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: #a9afbc">Critique that teaches rather than approves, and designers involved early enough to shape direction.</p></div>
+<div class="hr" style="padding-top: 20px"><div class="m" style="color: var(--accent); margin-bottom: 12px">01</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Model the system first</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--tx3)">Work out how the platform really works (tenants, nodes, providers, states) before deciding what the interface should be.</p></div>
+<div class="hr" style="padding-top: 20px"><div class="m" style="color: var(--accent); margin-bottom: 12px">02</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Decide with evidence</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--tx3)">Product analytics, technical research and audits set priorities, shared as clear recommendations.</p></div>
+<div class="hr" style="padding-top: 20px"><div class="m" style="color: var(--accent); margin-bottom: 12px">03</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Build leverage, not one-offs</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--tx3)">Invest in what the whole team reuses: design system, token pipeline, notification framework, design QA and AI tools.</p></div>
+<div class="hr" style="padding-top: 20px"><div class="m" style="color: var(--accent); margin-bottom: 12px">04</div><div style="font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -0.02em">Culture, not just teams</div><p style="margin: 10px 0 0; font-size: 14px; line-height: 22px; color: var(--tx3)">Critique that teaches rather than approves, and designers involved early enough to shape direction.</p></div>
 </div>
 </section>
 
 <section class="w" style="padding-top: 160px">
 <div class="hr" style="padding-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 40px; font-size: 20px; letter-spacing: -0.02em">
 <span class="k" style="width: 100%; margin-bottom: 8px">Expertise</span>
-<span>Product strategy</span><span style="color: #a9afbc">/</span><span>Enterprise UX</span><span style="color: #a9afbc">/</span><span>AI infrastructure</span><span style="color: #a9afbc">/</span><span>Design systems</span><span style="color: #a9afbc">/</span><span>Design leadership</span><span style="color: #a9afbc">/</span><span>AI-native workflows</span>
+<span>Product strategy</span><span style="color: var(--tx3)">/</span><span>Enterprise UX</span><span style="color: var(--tx3)">/</span><span>AI infrastructure</span><span style="color: var(--tx3)">/</span><span>Design systems</span><span style="color: var(--tx3)">/</span><span>Design leadership</span><span style="color: var(--tx3)">/</span><span>AI-native workflows</span>
 </div>
 </section>
 
-<footer class="w" style="padding-top: 160px; padding-bottom: 48px">
-<div class="hr" style="padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 13px; line-height: 18px; color: #a9afbc"><span>© 2026 Shafeq · Dubai, UAE</span><div style="display: flex; gap: 24px"><a href="https://www.linkedin.com/in/shafeq-mohammed-88122023/" rel="me noopener" target="_blank" style="color: #a9afbc">LinkedIn</a><a href="contact.html" style="color: #a9afbc">Contact</a></div></div>
-</footer>
+<footer class="foot2"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html" class="on">About</a><a href="contact.html">Contact</a></nav></footer>
 </div>
 </body>
 </html>

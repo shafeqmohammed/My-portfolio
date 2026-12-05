@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design system and token pipeline: connecting design to code · Case study</title>
 <meta name="description" content="I connected Armada’s design decisions to code. A token change now flows from one source into CSS, Token Studio and Figma, and Bridge has one design system that people and AI tools both build from.">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Design system and token pipeline: connecting design to code · Case study">
 <meta property="og:description" content="I connected Armada’s design decisions to code. A token change now flows from one source into CSS, Token Studio and Figma, and Bridge has one design system that people and AI tools both build from.">
@@ -13,136 +15,129 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#05070c}
-a{color:#f2f3f5;text-decoration:none;transition:color 120ms ease-out}a:hover{color:#8ab4ff}
-a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
+body{margin:0;background:var(--bg)}
+a{color:var(--tx);text-decoration:none;transition:color 120ms ease-out}a:hover{color:var(--accent2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 .w{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box}
-.k{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc}
-.m{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:18px;color:#a9afbc}
-.nl{font-size:13px;line-height:18px;color:#a9afbc;padding:12px 2px}.nl:hover,.nl.on{color:#f2f3f5}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:Geist,sans-serif;font-size:13px;font-weight:500;border:0;cursor:pointer;box-sizing:border-box}
-.bw{background:#f3f4f6;color:#0b0e14}.bw:hover{color:#0b0e14;background:#ffffff}
-.bo{background:transparent;color:#f2f3f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.42)}.bo:hover{color:#f2f3f5;background:rgba(255,255,255,0.08)}
-.hr{box-shadow:inset 0 1px 0 rgba(255,255,255,0.10)}
-.st{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(700px 400px at 50% -10%,rgba(38,112,255,0.20),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.gl{background:rgba(26,29,37,0.55);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),inset 0 0 0 1px rgba(255,255,255,0.10),0 24px 48px -28px rgba(0,0,0,0.55)}
-.bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap}
-.ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
-.nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
+.k{font-family:var(--mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3)}
+.m{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--tx3)}
+.nl{font-size:13px;line-height:18px;color:var(--tx3);padding:12px 2px}.nl:hover,.nl.on{color:var(--tx)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:var(--sans);font-size:13px;font-weight:500;border:0;cursor:pointer;box-sizing:border-box}
+.bw{background:var(--tx);color:var(--card)}.bw:hover{color:var(--card);background:var(--tx);opacity:.85}
+.bo{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.42)}.bo:hover{color:var(--tx);background:rgba(var(--fg),0.08)}
+.hr{box-shadow:inset 0 1px 0 rgba(var(--fg),0.10)}
+.st{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(700px 400px at 50% -10%,rgba(38,112,255,0.20),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
+.gl{background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(var(--fg),0.12),inset 0 0 0 1px rgba(var(--fg),0.10),0 24px 48px -28px rgba(0,0,0,0.55)}
+.bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap}
+.ok{color:var(--ok);background:rgba(var(--ok-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),0.45)}
+.nt{color:var(--tx3);background:rgba(var(--fg),0.04);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.30)}
 .d{font-size:64px;line-height:64px;font-weight:600;letter-spacing:-0.04em}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .body{display:grid;grid-template-columns:220px minmax(0,720px);gap:96px;align-items:start}
 .toc{display:flex;flex-direction:column;gap:2px}
-.toc a{font-size:13px;line-height:18px;color:#a9afbc;padding:8px 0}.toc a:hover{color:#f2f3f5}
+.toc a{font-size:13px;line-height:18px;color:var(--tx3);padding:8px 0}.toc a:hover{color:var(--tx)}
 .sec{padding-top:24px;margin-bottom:96px}
 .sec h2{margin:12px 0 24px;font-size:32px;line-height:38px;font-weight:500;letter-spacing:-0.03em}
-.sec p{margin:0 0 20px;font-size:17px;line-height:28px;letter-spacing:-0.01em;color:#c9cdd6}
-.li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:16px 0;font-size:17px;line-height:28px;color:#c9cdd6}
+.sec p{margin:0 0 20px;font-size:17px;line-height:28px;letter-spacing:-0.01em;color:var(--tx2)}
+.li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:16px 0;font-size:17px;line-height:28px;color:var(--tx2)}
 .dec{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:28px 0}
 .dec h3{margin:0 0 8px;font-size:20px;line-height:26px;font-weight:500;letter-spacing:-0.02em}
-.dec p{margin:0 0 12px;font-size:15px;line-height:24px;color:#a9afbc}
+.dec p{margin:0 0 12px;font-size:15px;line-height:24px;color:var(--tx3)}
 .c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ph{color:#f5c96a}
+.ph{color:var(--warn)}
 .team{display:grid;grid-template-columns:repeat(10,28px);gap:14px}
-.p{width:28px;height:28px;border-radius:9999px;background:rgba(255,255,255,0.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
-.p.d1{background:rgba(75,141,255,0.30);box-shadow:inset 0 0 0 1px #4b8dff}
+.p{width:28px;height:28px;border-radius:9999px;background:rgba(var(--fg),0.08);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.30)}
+.p.d1{background:rgba(var(--accent-rgb),0.30);box-shadow:inset 0 0 0 1px var(--accent)}
 @media (max-width:900px){.w{padding:0 16px}.d{font-size:44px;line-height:48px}.meta,.c2{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);gap:32px}.toc{display:none}.team{grid-template-columns:repeat(7,28px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (prefers-reduced-transparency:reduce){.gl{background:#14171d;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.gl{background:var(--card2);backdrop-filter:none}}
 
 .tbl{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:14px;line-height:22px}
-.tbl th{text-align:left;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc;font-weight:500;padding:0 16px 12px 0}
-.tbl td{padding:14px 16px 14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);vertical-align:top;color:#c9cdd6}
-.tbl td:first-child{color:#f2f3f5}
+.tbl th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3);font-weight:500;padding:0 16px 12px 0}
+.tbl td{padding:14px 16px 14px 0;box-shadow:inset 0 1px 0 rgba(var(--fg),0.10);vertical-align:top;color:var(--tx2)}
+.tbl td:first-child{color:var(--tx)}
 .sec ul{margin:0;padding:0;list-style:none}
-.ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
-.ip{color:#8cbff2;background:rgba(140,191,242,0.12);box-shadow:inset 0 0 0 1px rgba(140,191,242,0.45)}
-.wn{color:#f5c96a;background:rgba(245,201,106,0.12);box-shadow:inset 0 0 0 1px rgba(245,201,106,0.45)}
-.er{color:#ff8f8f;background:rgba(255,143,143,0.12);box-shadow:inset 0 0 0 1px rgba(255,143,143,0.45)}
-.nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
-.photo{margin:0 0 96px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.ok{color:var(--ok);background:rgba(var(--ok-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),0.45)}
+.ip{color:var(--info);background:rgba(var(--info-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--info-rgb),0.45)}
+.wn{color:var(--warn);background:rgba(var(--warn-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),0.45)}
+.er{color:var(--bad);background:rgba(var(--bad-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--bad-rgb),0.45)}
+.nt{color:var(--tx3);background:rgba(var(--fg),0.04);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.30)}
+.photo{margin:0 0 96px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .photo img{width:100%;display:block}
 @media (max-width:900px){.tbl{font-size:13px}}
 /*visuals*/
-.frame{border-radius:14px;overflow:hidden;background:#11141b;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
-.frame .fb{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#161a22;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.08)}
-.frame .fb i{width:10px;height:10px;border-radius:50%;background:#2c313c;flex:none}
-.frame .fb span{margin:0 auto;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8a92a3;background:#0e1117;padding:3px 12px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.frame{border-radius:14px;overflow:hidden;background:var(--card2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
+.frame .fb{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:var(--card2);box-shadow:inset 0 -1px 0 rgba(var(--fg),0.08)}
+.frame .fb i{width:10px;height:10px;border-radius:50%;background:var(--card3);flex:none}
+.frame .fb span{margin:0 auto;font-family:var(--mono);font-size:11px;line-height:16px;color:var(--tx4);background:var(--card);padding:3px 12px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
 .frame img{display:block;width:100%;height:auto}
-.stage{position:relative;border-radius:28px;padding:56px 56px 0;overflow:hidden;background:radial-gradient(700px 380px at 50% 0%,rgba(38,112,255,0.24),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.stage{position:relative;border-radius:28px;padding:56px 56px 0;overflow:hidden;background:radial-gradient(700px 380px at 50% 0%,rgba(38,112,255,0.24),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .stage .frame{border-radius:14px 14px 0 0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
-.kpi{padding-top:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.14)}
-.kpi b{display:block;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.035em;color:#f2f3f5}
-.kpi b em{font-style:normal;color:#4b8dff}
-.kpi span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:#a9afbc}
-.dg{margin:8px 0 40px;padding:28px;border-radius:20px;background:#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.dg h3{margin:0 0 4px;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-0.01em;color:#f2f3f5}
-.dg .dk{font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#8ab4ff;margin-bottom:10px}
-.dg .dc{margin:20px 0 0;font-family:'Geist Mono',monospace;font-size:12px;line-height:18px;color:#a9afbc}
-.dg .dd{margin:0 0 22px;font-size:14px;line-height:22px;color:#a9afbc}
+.kpi{padding-top:18px;box-shadow:inset 0 1px 0 rgba(var(--fg),0.14)}
+.kpi b{display:block;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.035em;color:var(--tx)}
+.kpi b em{font-style:normal;color:var(--accent)}
+.kpi span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:var(--tx3)}
+.dg{margin:8px 0 40px;padding:28px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
+.dg h3{margin:0 0 4px;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-0.01em;color:var(--tx)}
+.dg .dk{font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+.dg .dc{margin:20px 0 0;font-family:var(--mono);font-size:12px;line-height:18px;color:var(--tx3)}
+.dg .dd{margin:0 0 22px;font-size:14px;line-height:22px;color:var(--tx3)}
 .fl{display:flex;align-items:stretch}
-.fn{flex:1 1 0;min-width:0;padding:12px 12px 13px;border-radius:12px;background:#11151d;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:4px}
-.fn small{font-family:'Geist Mono',monospace;font-size:10.5px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#7c8496}
-.fn b{font-size:13.5px;line-height:19px;font-weight:500;color:#f2f3f5}
-.fn span{font-size:12px;line-height:17px;color:#a9afbc}
-.fn.ac{background:rgba(75,141,255,0.10);box-shadow:inset 0 0 0 1px rgba(75,141,255,0.75)}
-.fn.ac small{color:#8ab4ff}
-.fn.ok{box-shadow:inset 0 0 0 1px rgba(111,220,156,0.55)}.fn.ok small{color:#6fdc9c}
-.fn.wn{box-shadow:inset 0 0 0 1px rgba(245,201,106,0.6);background:rgba(245,201,106,0.05)}.fn.wn small{color:#f5c96a}
-.fn.ds{box-shadow:none;outline:1.5px dashed rgba(169,175,188,0.6);outline-offset:-1.5px;background:transparent}
-.ar{flex:none;width:30px;display:flex;align-items:center;justify-content:center;color:#4b8dff}
+.fn{flex:1 1 0;min-width:0;padding:12px 12px 13px;border-radius:12px;background:var(--card2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.12);display:flex;flex-direction:column;gap:4px}
+.fn small{font-family:var(--mono);font-size:10.5px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--tx4)}
+.fn b{font-size:13.5px;line-height:19px;font-weight:500;color:var(--tx)}
+.fn span{font-size:12px;line-height:17px;color:var(--tx3)}
+.fn.ac{background:rgba(var(--accent-rgb),0.10);box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),0.75)}
+.fn.ac small{color:var(--accent2)}
+.fn.ok{box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),0.55)}.fn.ok small{color:var(--ok)}
+.fn.wn{box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),0.6);background:rgba(var(--warn-rgb),0.05)}.fn.wn small{color:var(--warn)}
+.fn.ds{box-shadow:none;outline:1.5px dashed rgba(var(--fg),.4);outline-offset:-1.5px;background:transparent}
+.ar{flex:none;width:30px;display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .ln{display:grid;align-items:center}
 .ln .col{display:flex;flex-direction:column;gap:10px}
 .tr{display:flex;flex-direction:column;align-items:center}
 .tr .root{min-width:200px;text-align:center;align-items:center}
-.tr .stem{width:1.5px;height:22px;background:rgba(75,141,255,0.6)}
+.tr .stem{width:1.5px;height:22px;background:rgba(var(--accent-rgb),0.6)}
 .tr .kids{align-self:stretch;display:grid;gap:10px;padding-top:22px;position:relative}
-.tr .kids::before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1.5px;background:rgba(75,141,255,0.6)}
+.tr .kids::before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1.5px;background:rgba(var(--accent-rgb),0.6)}
 .tr .kids>.fn{position:relative}
-.tr .kids>.fn::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:22px;background:rgba(75,141,255,0.6)}
+.tr .kids>.fn::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:22px;background:rgba(var(--accent-rgb),0.6)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.chips em{font-style:normal;font-size:11px;line-height:16px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.06);color:#c9cdd6}
+.chips em{font-style:normal;font-size:11px;line-height:16px;padding:2px 7px;border-radius:6px;background:rgba(var(--fg),0.06);color:var(--tx2)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.25fr) 30px 92px;align-items:center;row-gap:10px}
 .pr .bd{justify-self:start}
 .prr{display:contents}
-.nest{border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.16)}
+.nest{border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(var(--fg),0.16)}
 .nest>.k{margin-bottom:12px}
 .nest .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.ten{border-radius:12px;padding:14px;background:rgba(75,141,255,0.06);box-shadow:inset 0 0 0 1.5px rgba(75,141,255,0.6)}
+.ten{border-radius:12px;padding:14px;background:rgba(var(--accent-rgb),0.06);box-shadow:inset 0 0 0 1.5px rgba(var(--accent-rgb),0.6)}
 .ten b{display:block;font-size:13.5px;font-weight:500;margin-bottom:10px}
 .ten .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ten .row3 span{font-size:11.5px;line-height:16px;text-align:center;padding:7px 4px;border-radius:8px;background:#11151d;color:#c9cdd6;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.ten .row3 span{font-size:11.5px;line-height:16px;text-align:center;padding:7px 4px;border-radius:8px;background:var(--card2);color:var(--tx2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
 .shots figure{margin:0}.shots .wide{grid-column:1/-1}
-.shots figcaption{margin-top:14px;font-size:14px;line-height:22px;color:#a9afbc}
-.shots figcaption b{color:#f2f3f5;font-weight:500}
+.shots figcaption{margin-top:14px;font-size:14px;line-height:22px;color:var(--tx3)}
+.shots figcaption b{color:var(--tx);font-weight:500}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:32px;line-height:36px}.stage{padding:24px 16px 0;border-radius:20px}.shots{grid-template-columns:minmax(0,1fr)}.dg{padding:20px 16px}}
 @media (max-width:700px){.fl,.ln{display:flex;flex-direction:column;align-items:stretch}.ar{width:auto;height:26px}.ar svg{transform:rotate(90deg)}.tr .kids{grid-template-columns:minmax(0,1fr)!important;padding-top:0}.tr .kids::before,.tr .kids>.fn::before{display:none}.tr .stem{height:14px}.pr{display:flex;flex-direction:column;gap:14px}.prr{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);row-gap:8px;align-items:center}.prr .ar{width:22px;height:auto}.prr .ar svg{transform:none}.prr>:nth-child(4){display:none}.prr .bd{grid-column:1/-1}.nest .two,.ten .row3{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../assets/js/theme.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
-<div style="min-height: 100vh; font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #f2f3f5; background: radial-gradient(1100px 620px at 15% -10%, rgba(38,112,255,0.20), transparent 65%), #05070c">
+<div style="min-height: 100vh; font-family:var(--sans); color: var(--tx); background: radial-gradient(1100px 620px at 15% -10%, rgba(38,112,255,0.20), transparent 65%), var(--bg)">
 
-<header class="w" style="padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<a href="../index.html" style="font-size: 15px; font-weight: 600; letter-spacing: -0.02em">Shafeq<span style="color: #4b8dff">.</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
-<a class="nl on" href="../work.html">Work</a>
-<a class="nl" href="../editorial.html">Editorial</a>
-<a class="nl" href="../book.html">Book</a>
-<a class="nl" href="../about.html">About</a>
-<a class="b bo" href="../contact.html" style="height: 40px">Contact</a>
-</nav>
-</header>
+<header class="nav"><a class="logo" href="../index.html">Shafeq Mohammed</a><nav aria-label="Main"><a href="../work.html" class="on">Work</a><a href="../editorial.html">Editorial</a><a href="../book.html">Book</a><a href="../about.html">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></nav></header>
 
 <section class="w" style="padding-top: 64px">
-<nav aria-label="Breadcrumb" class="m" style="display: flex; gap: 8px; margin-bottom: 48px"><a href="../work.html" style="color: #a9afbc">Work</a><span aria-hidden="true">/</span><span aria-current="page" style="color: #f2f3f5">Design system and tokens</span></nav>
+<nav aria-label="Breadcrumb" class="m" style="display: flex; gap: 8px; margin-bottom: 48px"><a href="../work.html" style="color: var(--tx3)">Work</a><span aria-hidden="true">/</span><span aria-current="page" style="color: var(--tx)">Design system and tokens</span></nav>
 <div class="k" style="margin-bottom: 24px">Case study 06 · Armada · Design systems</div>
 <h1 class="d" style="margin: 0; max-width: 960px">Design system and token pipeline: connecting design to code</h1>
-<p style="margin: 24px 0 0; max-width: 760px; font-size: 22px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; color: #a9afbc">I connected Armada’s design decisions to code. A token change now flows from one source into CSS, Token Studio and Figma, and Bridge has one design system that people and AI tools both build from.</p>
+<p style="margin: 24px 0 0; max-width: 760px; font-size: 22px; line-height: 32px; font-weight: 500; letter-spacing: -0.02em; color: var(--tx3)">I connected Armada’s design decisions to code. A token change now flows from one source into CSS, Token Studio and Figma, and Bridge has one design system that people and AI tools both build from.</p>
 
 <div class="meta hr" style="margin-top: 64px; padding-top: 24px">
 <div><div class="k" style="margin-bottom: 8px">Role</div><div style="font-size: 14px; line-height: 22px">UX Lead</div></div>
@@ -166,7 +161,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 <section id="role" class="sec hr"><div class="k">02 · My role</div><h2>What I owned</h2><p>I designed and built the token pipeline and consolidated the Bridge Design System.</p></section>
 <section id="decisions" class="sec hr"><div class="k">03 · Key decisions</div><h2>The decisions that shaped it</h2><div class="dec hr"><span class="m">01</span><div><h3>One source, many outputs</h3><p>Tokens stay in JSON and are generated into each format, instead of being kept up to date by hand in each tool.</p></div></div><div class="dec hr"><span class="m">02</span><div><h3>Native in Figma</h3><p>Tokens import as native Figma Variables through the API, as well as through Token Studio.</p></div></div><div class="dec hr"><span class="m">03</span><div><h3>A design system AI can read</h3><p>Designers and AI tools work from the same tokens and components.</p></div></div><div class="dec hr"><span class="m">04</span><div><h3>Report gaps openly</h3><p>I flagged issues instead of hiding them, such as colour pairs slightly below the 4.5:1 contrast ratio.</p></div></div></section><!--v:start--><section id="system" class="sec hr"><div class="k">How it works</div><h2>Systems and flows</h2><figure class="dg" style="margin-left:0;margin-right:0"><div class="dk">Token pipeline</div><h3>One source, many outputs</h3><p class="dd">Tokens are generated into each format instead of being retyped by hand in each tool.</p><div class="ln" style="grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr)"><div class="col"><div class="fn ac"><small>Source</small><b>W3C JSON tokens</b><span>Colour, type, padding, spacing, radius</span></div></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="col"><div class="fn "><small>Transform</small><b>Resolve alias chains</b><span>Through the Figma Plugin API</span></div></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="col"><div class="fn "><small>Output</small><b>CSS variables</b></div><div class="fn "><small>Output</small><b>Token Studio JSON</b><span>Themes and metadata</span></div><div class="fn "><small>Output</small><b>Figma Variables</b><span>Imported by a Node.js script</span></div></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="col"><div class="fn ok"><small>Used by</small><b>Code</b></div><div class="fn ok"><small>Used by</small><b>Figma</b></div><div class="fn ok"><small>Used by</small><b>AI tools</b></div></div></div><p class="dc">Colour pairs just below 4.5:1 were reported, not hidden.</p></figure><figure class="dg" style="margin-left:0;margin-right:0"><div class="dk">Consolidation</div><h3>Bridge, from loose files to one reference</h3><div class="fl"><div class="fn wn"><small>Before</small><b>Loose HTML, CSS and JS</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn "><small>Foundation</small><b>Tokens, dark and light</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn ac"><small>Library</small><b>117 components</b><span>Guide, types, live preview, source</span></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn "><small>Assets</small><b>Logos and email templates</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn ds"><small>Next</small><b>Usability study</b><span>Prepared</span></div></div></figure></section><!--v:end-->
 <section id="solved" class="sec hr"><div class="k">04 · How I solved it</div><h2>From analysis to delivery</h2><ul><li class="li hr"><span class="m">→</span><span>I wrote the conversions: CSS variables, Token Studio JSON with themes and metadata, and a Figma Variables payload with a Node.js import script.</span></li><li class="li hr"><span class="m">→</span><span>I resolved the alias chains through the Figma Plugin API.</span></li><li class="li hr"><span class="m">→</span><span>I moved Bridge into one reference: dark and light tokens, 117 components (each with a guide, types, a live preview and source), logos and email templates.</span></li><li class="li hr"><span class="m">→</span><span>I prepared a usability study of the design system.</span></li></ul></section>
-<section id="impact" class="sec hr"><div class="k">05 · Impact</div><h2>What changed</h2><p style="font-size: 20px; line-height: 32px; color: #f2f3f5">Token updates no longer have to be retyped in Figma, and Bridge has one design system to build from.</p></section>
+<section id="impact" class="sec hr"><div class="k">05 · Impact</div><h2>What changed</h2><p style="font-size: 20px; line-height: 32px; color: var(--tx)">Token updates no longer have to be retyped in Figma, and Bridge has one design system to build from.</p></section>
 </article>
 </div>
 </section>
@@ -178,9 +173,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 </a>
 </section>
 
-<footer class="w" style="padding-top: 120px; padding-bottom: 48px">
-<div class="hr" style="padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 13px; line-height: 18px; color: #a9afbc"><span>© 2026 Shafeq · Dubai, UAE</span><div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="../work.html" style="color: #a9afbc">Work</a><a href="../editorial.html" style="color: #a9afbc">Editorial</a><a href="../contact.html" style="color: #a9afbc">Contact</a></div></div>
-</footer>
+<footer class="foot2"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="../work.html" class="on">Work</a><a href="../editorial.html">Editorial</a><a href="../book.html">Book</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></footer>
 </div>
 </body>
 </html>

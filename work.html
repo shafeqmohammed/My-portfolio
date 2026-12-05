@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — Shafeq</title>
 <meta name="description" content="Case studies in AI infrastructure, sovereign cloud, satellite operations and design leadership.">
-<meta name="theme-color" content="#05070c">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Work — Shafeq">
 <meta property="og:description" content="Case studies in AI infrastructure, sovereign cloud, satellite operations and design leadership.">
@@ -13,77 +15,70 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#05070c}
-a{color:#f2f3f5;text-decoration:none;transition:color 120ms ease-out}a:hover{color:#8ab4ff}
-a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3px}
+body{margin:0;background:var(--bg)}
+a{color:var(--tx);text-decoration:none;transition:color 120ms ease-out}a:hover{color:var(--accent2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
 .w{max-width:1200px;margin:0 auto;padding:0 48px;box-sizing:border-box}
-.k{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#a9afbc}
-.m{font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;line-height:18px;color:#a9afbc}
-.nl{font-size:13px;line-height:18px;color:#a9afbc;padding:12px 2px}.nl:hover,.nl.on{color:#f2f3f5}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:Geist,sans-serif;font-size:13px;font-weight:500;border:0;cursor:pointer;box-sizing:border-box;transition:background 120ms ease-out,color 120ms ease-out}
-.bo{background:transparent;color:#f2f3f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.42)}.bo:hover{color:#f2f3f5;background:rgba(255,255,255,0.08)}
-.tab{height:36px;padding:0 16px;background:transparent;color:#a9afbc;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.tab:hover{color:#f2f3f5;background:rgba(255,255,255,0.08)}
-.tab[aria-pressed="true"]{background:#f3f4f6;color:#0b0e14;box-shadow:none}
-.hr{box-shadow:inset 0 1px 0 rgba(255,255,255,0.10)}
-.st{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(600px 360px at 50% -10%,rgba(38,112,255,0.20),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.gl{background:rgba(26,29,37,0.55);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),inset 0 0 0 1px rgba(255,255,255,0.10),0 24px 48px -28px rgba(0,0,0,0.55)}
-.bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap}
-.ok{color:#6fdc9c;background:rgba(111,220,156,0.12);box-shadow:inset 0 0 0 1px rgba(111,220,156,0.45)}
-.ip{color:#8cbff2;background:rgba(140,191,242,0.12);box-shadow:inset 0 0 0 1px rgba(140,191,242,0.45)}
-.wn{color:#f5c96a;background:rgba(245,201,106,0.12);box-shadow:inset 0 0 0 1px rgba(245,201,106,0.45)}
-.er{color:#ff8f8f;background:rgba(255,143,143,0.12);box-shadow:inset 0 0 0 1px rgba(255,143,143,0.45)}
-.nt{color:#a9afbc;background:rgba(255,255,255,0.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.30)}
+.k{font-family:var(--mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--tx3)}
+.m{font-family:var(--mono);font-size:12px;line-height:18px;color:var(--tx3)}
+.nl{font-size:13px;line-height:18px;color:var(--tx3);padding:12px 2px}.nl:hover,.nl.on{color:var(--tx)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:9999px;font-family:var(--sans);font-size:13px;font-weight:500;border:0;cursor:pointer;box-sizing:border-box;transition:background 120ms ease-out,color 120ms ease-out}
+.bo{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.42)}.bo:hover{color:var(--tx);background:rgba(var(--fg),0.08)}
+.tab{height:36px;padding:0 16px;background:transparent;color:var(--tx3);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
+.tab:hover{color:var(--tx);background:rgba(var(--fg),0.08)}
+.tab[aria-pressed="true"]{background:var(--tx);color:var(--card);box-shadow:none}
+.hr{box-shadow:inset 0 1px 0 rgba(var(--fg),0.10)}
+.st{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(600px 360px at 50% -10%,rgba(38,112,255,0.20),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
+.gl{background:var(--glass);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(var(--fg),0.12),inset 0 0 0 1px rgba(var(--fg),0.10),0 24px 48px -28px rgba(0,0,0,0.55)}
+.bd{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;white-space:nowrap}
+.ok{color:var(--ok);background:rgba(var(--ok-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),0.45)}
+.ip{color:var(--info);background:rgba(var(--info-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--info-rgb),0.45)}
+.wn{color:var(--warn);background:rgba(var(--warn-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),0.45)}
+.er{color:var(--bad);background:rgba(var(--bad-rgb),0.12);box-shadow:inset 0 0 0 1px rgba(var(--bad-rgb),0.45)}
+.nt{color:var(--tx3);background:rgba(var(--fg),0.04);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.30)}
 .dot{width:8px;height:8px;border-radius:9999px;display:inline-block;flex:none}
 .h1{font-size:64px;line-height:64px;font-weight:600;letter-spacing:-0.04em}
 .proj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding:48px 0}
 .proj .t{font-size:32px;line-height:38px;font-weight:500;letter-spacing:-0.03em}
-.proj:hover .t{color:#8ab4ff}
+.proj:hover .t{color:var(--accent2)}
 @media (max-width:900px){.w{padding:0 16px}.h1{font-size:44px;line-height:48px}.proj{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (prefers-reduced-transparency:reduce){.gl{background:#14171d;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.gl{background:var(--card2);backdrop-filter:none}}
 /*visuals*/
-.cshot{position:relative;overflow:hidden;border-radius:28px;height:420px;padding:36px 0 0 36px;box-sizing:border-box;background:radial-gradient(520px 320px at 30% 0%,rgba(38,112,255,0.22),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.cshot{position:relative;overflow:hidden;border-radius:28px;height:420px;padding:36px 0 0 36px;box-sizing:border-box;background:radial-gradient(520px 320px at 30% 0%,rgba(38,112,255,0.22),transparent 70%),var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
 .cshot .frame{height:100%;border-radius:12px 0 0 0;transition:transform 400ms ease-out}
 .cshot .frame img{width:960px;max-width:none}
 a:hover .cshot .frame{transform:translate(-6px,-6px)}
-.frame{overflow:hidden;background:#11141b;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
-.frame .fb{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#161a22;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.08)}
-.frame .fb i{width:9px;height:9px;border-radius:50%;background:#2c313c;flex:none}
-.frame .fb span{margin-left:14px;font-family:'Geist Mono',monospace;font-size:11px;color:#8a92a3;white-space:nowrap}
+.frame{overflow:hidden;background:var(--card2);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
+.frame .fb{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:var(--card2);box-shadow:inset 0 -1px 0 rgba(var(--fg),0.08)}
+.frame .fb i{width:9px;height:9px;border-radius:50%;background:var(--card3);flex:none}
+.frame .fb span{margin-left:14px;font-family:var(--mono);font-size:11px;color:var(--tx4);white-space:nowrap}
 .frame img{display:block;height:auto}
-.thumb.shot{object-position:0 0;background:#11141b}
+.thumb.shot{object-position:0 0;background:var(--card2)}
 @media (max-width:900px){.cshot{height:300px;padding:20px 0 0 20px;border-radius:20px}.cshot .frame img{width:720px}}
 @media (prefers-reduced-motion:reduce){.cshot .frame{transition:none}}
 .themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.theme{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
-.theme svg{margin-bottom:12px}.theme b{font-size:15px;line-height:20px;font-weight:500}.theme span{font-size:13px;line-height:19px;color:#a9afbc}
-.theme em{font-style:normal;margin-top:auto;padding-top:10px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8ab4ff}
+.theme{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(var(--fg),0.10)}
+.theme svg{margin-bottom:12px}.theme b{font-size:15px;line-height:20px;font-weight:500}.theme span{font-size:13px;line-height:19px;color:var(--tx3)}
+.theme em{font-style:normal;margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent2)}
 @media (max-width:1000px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.themes{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="assets/css/theme.css">
+<script src="assets/js/theme.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<div style="min-height: 100vh; font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #f2f3f5; background: radial-gradient(1100px 620px at 15% -10%, rgba(38,112,255,0.20), transparent 65%), #05070c">
+<div style="min-height: 100vh; font-family:var(--sans); color: var(--tx); background: radial-gradient(1100px 620px at 15% -10%, rgba(38,112,255,0.20), transparent 65%), var(--bg)">
 
-<header class="w" style="padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<a href="index.html" style="font-size: 15px; font-weight: 600; letter-spacing: -0.02em">Shafeq<span style="color: #4b8dff">.</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
-<a class="nl on" href="work.html" aria-current="page">Work</a>
-<a class="nl" href="editorial.html">Editorial</a>
-<a class="nl" href="book.html">Book</a>
-<a class="nl" href="about.html">About</a>
-<a class="b bo" href="contact.html" style="height: 40px">Contact</a>
-</nav>
-</header>
+<header class="nav"><a class="logo" href="index.html">Shafeq Mohammed</a><nav aria-label="Main"><a href="work.html" class="on">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html">About</a><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Theme: auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button></nav></header>
 
 <section class="w" style="padding-top: 96px; padding-bottom: 48px">
 <div class="k" style="margin-bottom: 24px">Work · 10 case studies</div>
 <h1 class="h1" style="margin: 0; max-width: 900px">Complex products, made clear.</h1>
-<p style="margin: 24px 0 0; max-width: 620px; font-size: 17px; line-height: 28px; color: #a9afbc">Product, platform and design-operations work from AI infrastructure, sovereign AI, satellite connectivity and digital twins, plus building a design function. Each case shows the challenge, my role, the decisions and the impact.</p>
+<p style="margin: 24px 0 0; max-width: 620px; font-size: 17px; line-height: 28px; color: var(--tx3)">Product, platform and design-operations work from AI infrastructure, sovereign AI, satellite connectivity and digital twins, plus building a design function. Each case shows the challenge, my role, the decisions and the impact.</p>
 <div data-filters role="group" aria-label="Filter by type" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 48px">
 <button class="b tab" type="button" data-filter="all" aria-pressed="true">All work</button>
 <button class="b tab" type="button" data-filter="product" aria-pressed="false">Product</button>
@@ -99,7 +94,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">01 · Armada · AI infrastructure</div>
 <div class="t">Bridge: one GPU platform, from infrastructure to AI workloads</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">One platform for VMs, Kubernetes, storage, networking, fine-tuning, inference and agents, with a single console for operators.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">One platform for VMs, Kubernetes, storage, networking, fine-tuning, inference and agents, with a single console for operators.</p>
 <div class="m" style="margin-top: 20px">Platform UX + operator tooling · Mar–Jun and Dec 2026</div>
 </div>
 </a>
@@ -108,7 +103,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">02 · Armada · Sovereign AI</div>
 <div class="t">Sovereign AI Grid: a console that matches the real network</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Standalone sites, grid membership and workload state, shown the way the network really works.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Standalone sites, grid membership and workload state, shown the way the network really works.</p>
 <div class="m" style="margin-top: 20px">Information architecture + data modelling · Aug–Sep 2026</div>
 </div>
 </a>
@@ -117,7 +112,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">03 · Armada · Satellite connectivity</div>
 <div class="t">Connectivity Module: priorities from evidence, and a multi-provider model</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Usage analytics set the priorities; a provider-first activation flow made room for more providers.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Usage analytics set the priorities; a provider-first activation flow made room for more providers.</p>
 <div class="m" style="margin-top: 20px">Data-informed UX + platform extension · Feb–May 2026</div>
 </div>
 </a>
@@ -126,7 +121,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">04 · Armada · 3D and digital twins</div>
 <div class="t">Leviathan: a path to OpenUSD for the data-centre digital twin</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">A feasibility study and pilot plan for moving CAD and 3D models into OpenUSD.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">A feasibility study and pilot plan for moving CAD and 3D models into OpenUSD.</p>
 <div class="m" style="margin-top: 20px">Technical research + recommendation · Nov 2026</div>
 </div>
 </a>
@@ -135,7 +130,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">05 · Armada · AI infrastructure</div>
 <div class="t">Bridge billing and RBAC: a multi-tenant model customers can trust</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Tenant isolation, roles from day one, and billing written in the customer’s language.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Tenant isolation, roles from day one, and billing written in the customer’s language.</p>
 <div class="m" style="margin-top: 20px">Access model + UX writing · Sep 2026</div>
 </div>
 </a>
@@ -144,7 +139,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">06 · Armada · Design systems</div>
 <div class="t">Design system and token pipeline: connecting design to code</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">One token source generating CSS, Token Studio and Figma Variables, plus a 117-component Bridge Design System.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">One token source generating CSS, Token Studio and Figma Variables, plus a 117-component Bridge Design System.</p>
 <div class="m" style="margin-top: 20px">Design systems + design engineering · Q3–Q4 2026</div>
 </div>
 </a>
@@ -153,7 +148,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">07 · Armada · Video AI</div>
 <div class="t">OpsSafety: camera onboarding that scales from one stream to a whole site</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Single stream, several streams or a CSV upload, all leading to the same monitoring setup.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Single stream, several streams or a CSV upload, all leading to the same monitoring setup.</p>
 <div class="m" style="margin-top: 20px">Workflow design + prototyping · Feb 2026</div>
 </div>
 </a>
@@ -162,7 +157,7 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">08 · Armada · Design operations</div>
 <div class="t">Design quality: one standard for design and engineering</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">One checklist and one severity scale for design and engineering sign-off.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">One checklist and one severity scale for design and engineering sign-off.</p>
 <div class="m" style="margin-top: 20px">Quality standards + process · Feb 2026</div>
 </div>
 </a>
@@ -171,24 +166,22 @@ a:hover .cshot .frame{transform:translate(-6px,-6px)}
 <div>
 <div class="k" style="margin-bottom: 16px">09 · Armada · Design operations</div>
 <div class="t">An AI-native design practice, and tools for the team</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Claude-based prototyping, Figma automation and a Design Check agent that rates every design before handoff.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Claude-based prototyping, Figma automation and a Design Check agent that rates every design before handoff.</p>
 <div class="m" style="margin-top: 20px">AI-assisted design + team tooling · Mar–Dec 2026</div>
 </div>
 </a>
-<a class="proj hr" href="work/nathan-digital.html" data-tags="lead" style="box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 -1px 0 rgba(255,255,255,0.10)">
+<a class="proj hr" href="work/nathan-digital.html" data-tags="lead" style="box-shadow: inset 0 1px 0 rgba(var(--fg),0.10), inset 0 -1px 0 rgba(var(--fg),0.10)">
 <!--v:c--><div class="cshot"><div class="frame"><div class="fb" aria-hidden="true"><i></i><i></i><i></i><span>Design team · operating model</span></div><img loading="lazy" decoding="async" src="assets/images/screens/team-board.webp" width="2400" height="933" alt=""></div></div><!--v:/c-->
 <div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px"><span class="k">10 · Nathan Digital · Leadership</span></div>
 <div class="t">Building the design function at Nathan Digital</div>
-<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: #a9afbc">Leading a distributed team of 19 designers and front-end developers: standards, delivery, stakeholders and culture.</p>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--tx3)">Leading a distributed team of 19 designers and front-end developers: standards, delivery, stakeholders and culture.</p>
 <div class="m" style="margin-top: 20px">People leadership + organisational impact</div>
 </div>
 </a>
 </section>
 
-<footer class="w" style="padding-top: 160px; padding-bottom: 48px">
-<div class="hr" style="padding-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 13px; line-height: 18px; color: #a9afbc"><span>© 2026 Shafeq · Dubai, UAE</span><div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="index.html" style="color: #a9afbc">Home</a><a href="editorial.html" style="color: #a9afbc">Editorial</a><a href="contact.html" style="color: #a9afbc">Contact</a></div></div>
-</footer>
+<footer class="foot2"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="work.html" class="on">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></footer>
 </div>
 </body>
 </html>
