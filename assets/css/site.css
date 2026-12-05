@@ -295,3 +295,4 @@ s.p1{background:rgba(217,195,160,.16);color:var(--gold)}s.p2{background:rgba(126
 .nav nav a:hover{color:var(--tx)}
 @media (max-width:700px){.nav{height:58px;padding:0 16px}.nav nav{gap:16px}.nav nav a:not([href="work.html"]):not([href="contact.html"]){display:none}.nav nav a,.nav nav a:not(.btn){display:inline}}
 .stats b{font-family:var(--serif);font-weight:400}.me + .stats{margin-top:96px}
+.ticker span{font-style:normal!important}
