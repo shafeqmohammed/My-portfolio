@@ -30,3 +30,11 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = secs.indexOf(e.target); ov.querySelector('.ov-n').textContent = String(i + 1).padStart(2, '0'); ov.querySelector('.ov-name').textContent = e.target.dataset.ov; } }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(s => io.observe(s));
 })();
+// Shelf arrows
+document.querySelectorAll('.shelf').forEach(sh => {
+  const t = sh.querySelector('.track'), b = sh.querySelectorAll('.sh-nav button');
+  if (!t || b.length < 2) return;
+  const step = () => Math.max(300, t.clientWidth * 0.8);
+  b[0].addEventListener('click', () => t.scrollBy({ left: -step(), behavior: 'smooth' }));
+  b[1].addEventListener('click', () => t.scrollBy({ left: step(), behavior: 'smooth' }));
+});
