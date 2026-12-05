@@ -65,6 +65,62 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 .photo{margin:0 0 96px;border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
 .photo img{width:100%;display:block}
 @media (max-width:900px){.tbl{font-size:13px}}
+/*visuals*/
+.frame{border-radius:14px;overflow:hidden;background:#11141b;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12),0 40px 80px -40px rgba(0,0,0,0.85)}
+.frame .fb{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#161a22;box-shadow:inset 0 -1px 0 rgba(255,255,255,0.08)}
+.frame .fb i{width:10px;height:10px;border-radius:50%;background:#2c313c;flex:none}
+.frame .fb span{margin:0 auto;font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;color:#8a92a3;background:#0e1117;padding:3px 12px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.frame img{display:block;width:100%;height:auto}
+.stage{position:relative;border-radius:28px;padding:56px 56px 0;overflow:hidden;background:radial-gradient(700px 380px at 50% 0%,rgba(38,112,255,0.24),transparent 70%),#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.stage .frame{border-radius:14px 14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
+.kpi{padding-top:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.14)}
+.kpi b{display:block;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-0.035em;color:#f2f3f5}
+.kpi b em{font-style:normal;color:#4b8dff}
+.kpi span{display:block;margin-top:8px;font-size:13px;line-height:20px;color:#a9afbc}
+.dg{margin:8px 0 40px;padding:28px;border-radius:20px;background:#0a0d13;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.dg h3{margin:0 0 4px;font-size:17px;line-height:24px;font-weight:500;letter-spacing:-0.01em;color:#f2f3f5}
+.dg .dk{font-family:'Geist Mono',monospace;font-size:11px;line-height:16px;letter-spacing:0.12em;text-transform:uppercase;color:#8ab4ff;margin-bottom:10px}
+.dg .dc{margin:20px 0 0;font-family:'Geist Mono',monospace;font-size:12px;line-height:18px;color:#a9afbc}
+.dg .dd{margin:0 0 22px;font-size:14px;line-height:22px;color:#a9afbc}
+.fl{display:flex;align-items:stretch}
+.fn{flex:1 1 0;min-width:0;padding:12px 12px 13px;border-radius:12px;background:#11151d;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:4px}
+.fn small{font-family:'Geist Mono',monospace;font-size:10.5px;line-height:14px;letter-spacing:0.08em;text-transform:uppercase;color:#7c8496}
+.fn b{font-size:13.5px;line-height:19px;font-weight:500;color:#f2f3f5}
+.fn span{font-size:12px;line-height:17px;color:#a9afbc}
+.fn.ac{background:rgba(75,141,255,0.10);box-shadow:inset 0 0 0 1px rgba(75,141,255,0.75)}
+.fn.ac small{color:#8ab4ff}
+.fn.ok{box-shadow:inset 0 0 0 1px rgba(111,220,156,0.55)}.fn.ok small{color:#6fdc9c}
+.fn.wn{box-shadow:inset 0 0 0 1px rgba(245,201,106,0.6);background:rgba(245,201,106,0.05)}.fn.wn small{color:#f5c96a}
+.fn.ds{box-shadow:none;outline:1.5px dashed rgba(169,175,188,0.6);outline-offset:-1.5px;background:transparent}
+.ar{flex:none;width:30px;display:flex;align-items:center;justify-content:center;color:#4b8dff}
+.ln{display:grid;align-items:center}
+.ln .col{display:flex;flex-direction:column;gap:10px}
+.tr{display:flex;flex-direction:column;align-items:center}
+.tr .root{min-width:200px;text-align:center;align-items:center}
+.tr .stem{width:1.5px;height:22px;background:rgba(75,141,255,0.6)}
+.tr .kids{align-self:stretch;display:grid;gap:10px;padding-top:22px;position:relative}
+.tr .kids::before{content:"";position:absolute;top:0;left:var(--edge);right:var(--edge);height:1.5px;background:rgba(75,141,255,0.6)}
+.tr .kids>.fn{position:relative}
+.tr .kids>.fn::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:22px;background:rgba(75,141,255,0.6)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chips em{font-style:normal;font-size:11px;line-height:16px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,0.06);color:#c9cdd6}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.25fr) 30px 92px;align-items:center;row-gap:10px}
+.pr .bd{justify-self:start}
+.prr{display:contents}
+.nest{border-radius:16px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.16)}
+.nest>.k{margin-bottom:12px}
+.nest .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ten{border-radius:12px;padding:14px;background:rgba(75,141,255,0.06);box-shadow:inset 0 0 0 1.5px rgba(75,141,255,0.6)}
+.ten b{display:block;font-size:13.5px;font-weight:500;margin-bottom:10px}
+.ten .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ten .row3 span{font-size:11.5px;line-height:16px;text-align:center;padding:7px 4px;border-radius:8px;background:#11151d;color:#c9cdd6;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.10)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.shots figure{margin:0}.shots .wide{grid-column:1/-1}
+.shots figcaption{margin-top:14px;font-size:14px;line-height:22px;color:#a9afbc}
+.shots figcaption b{color:#f2f3f5;font-weight:500}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:32px;line-height:36px}.stage{padding:24px 16px 0;border-radius:20px}.shots{grid-template-columns:minmax(0,1fr)}.dg{padding:20px 16px}}
+@media (max-width:700px){.fl,.ln{display:flex;flex-direction:column;align-items:stretch}.ar{width:auto;height:26px}.ar svg{transform:rotate(90deg)}.tr .kids{grid-template-columns:minmax(0,1fr)!important;padding-top:0}.tr .kids::before,.tr .kids>.fn::before{display:none}.tr .stem{height:14px}.pr{display:flex;flex-direction:column;gap:14px}.prr{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);row-gap:8px;align-items:center}.prr .ar{width:22px;height:auto}.prr .ar svg{transform:none}.prr>:nth-child(4){display:none}.prr .bd{grid-column:1/-1}.nest .two,.ten .row3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="../assets/js/main.js" defer></script>
 </head>
@@ -94,26 +150,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #8ab4ff;outline-offset:3p
 <div><div class="k" style="margin-bottom: 8px">Timeline</div><div style="font-size: 14px; line-height: 22px">Nov 2026</div></div>
 <div><div class="k" style="margin-bottom: 8px">Focus</div><div style="font-size: 14px; line-height: 22px">Technical research + recommendation</div></div>
 </div>
-<figure style="margin: 48px 0 0">
-<div class="st" style="min-height: 520px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; box-sizing: border-box">
 
-<div class="gl" style="position: relative; flex: 1 1 320px; max-width: 420px; border-radius: 20px; padding: 24px; box-sizing: border-box"><div class="k" style="margin-bottom: 16px">OpenUSD export feasibility</div><div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>Maya<div class="m">Official Autodesk USD plugin</div></div><span class="bd ok">High</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>3ds Max<div class="m">Official Autodesk USD plugin</div></div><span class="bd ok">High</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>SolidWorks<div class="m">Needs a converter · pilot first</div></div><span class="bd wn">Medium</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px"><div>Other CAD<div class="m">Only some export natively</div></div><span class="bd nt">Varies</span></div></div><div class="hr" style="margin-top: 16px; padding-top: 14px; font-size: 13px; color: #a9afbc">7-page report for the PM and stakeholders</div></div>
-</div>
-<figcaption class="m" style="margin-top: 12px">Illustrative recreation of the concepts, not production UI.</figcaption>
-</figure>
+<!--v:hero--><figure style="margin: 48px 0 0"><div class="stage"><div class="frame"><div class="fb" aria-hidden="true"><i></i><i></i><i></i><span>Leviathan · OpenUSD feasibility report</span></div><img decoding="async" src="../assets/images/screens/openusd-report.webp" width="2400" height="1500" alt="Page of the OpenUSD feasibility report comparing export routes per tool, next to a 3D data-hall preview"></div></div><figcaption class="m" style="margin-top: 12px">Recreated with sample data. Layouts follow the shipped designs; names, values and customer details are illustrative.</figcaption></figure><div class="kpis"><div class="kpi"><b>4</b><span>Export criteria agreed before comparing tools</span></div><div class="kpi"><b>2</b><span>Tools with official USD plugins: Maya, 3ds Max</span></div><div class="kpi"><b>1</b><span>Assembly to pilot before committing to a converter</span></div><div class="kpi"><b>7 pages</b><span>Report: comparison, risks, open questions, next steps</span></div></div><!--v:/hero-->
 </section>
 
 <section class="w" style="padding-top: 120px">
 <div class="body">
 <nav aria-label="On this page" class="toc">
 <span class="k" style="margin-bottom: 12px">On this page</span>
-<a href="#challenge">The challenge</a><a href="#role">My role</a><a href="#decisions">Key decisions</a><a href="#solved">How I solved it</a><a href="#impact">Impact</a>
+<a href="#challenge">The challenge</a><a href="#role">My role</a><a href="#decisions">Key decisions</a><a href="#system">How it works</a><a href="#solved">How I solved it</a><a href="#impact">Impact</a>
 </nav>
 <article>
 
 <section id="challenge" class="sec hr"><div class="k">01 · The challenge</div><h2>What made it hard</h2><ul><li class="li hr"><span class="m">→</span><span>The Armada console shows 3D digital twins of Armada sites, including the Leviathan data centre and an edge module.</span></li><li class="li hr"><span class="m">→</span><span>The source models come from Maya, 3ds Max, SolidWorks and other CAD tools. Each exports differently, and the team had no in-house OpenUSD experience.</span></li><li class="li hr"><span class="m">→</span><span>The twin has to match reality: the model must agree with the site’s asset list.</span></li></ul></section>
 <section id="role" class="sec hr"><div class="k">02 · My role</div><h2>What I owned</h2><p>I owned the feasibility study and the recommendation for the PM and stakeholders, and I am checking the asset list against the model.</p></section>
-<section id="decisions" class="sec hr"><div class="k">03 · Key decisions</div><h2>The decisions that shaped it</h2><div class="dec hr"><span class="m">01</span><div><h3>Define “good” before comparing tools</h3><p>Every export must carry geometry and hierarchy, materials, units and axis, and metadata.</p></div></div><div class="dec hr"><span class="m">02</span><div><h3>Use native tools where they exist</h3><p>Maya and 3ds Max have official Autodesk USD plugins.</p></div></div><div class="dec hr"><span class="m">03</span><div><h3>Pilot before committing where they don’t</h3><p>SolidWorks has no native export, so I recommended piloting a converter on one assembly before building the pipeline on it.</p></div></div><div class="dec hr"><span class="m">04</span><div><h3>Plan for the wider CAD estate</h3><p>Of Revit, Inventor, Creo, NX and CATIA, only Creo+ and NX export natively.</p></div></div></section>
+<section id="decisions" class="sec hr"><div class="k">03 · Key decisions</div><h2>The decisions that shaped it</h2><div class="dec hr"><span class="m">01</span><div><h3>Define “good” before comparing tools</h3><p>Every export must carry geometry and hierarchy, materials, units and axis, and metadata.</p></div></div><div class="dec hr"><span class="m">02</span><div><h3>Use native tools where they exist</h3><p>Maya and 3ds Max have official Autodesk USD plugins.</p></div></div><div class="dec hr"><span class="m">03</span><div><h3>Pilot before committing where they don’t</h3><p>SolidWorks has no native export, so I recommended piloting a converter on one assembly before building the pipeline on it.</p></div></div><div class="dec hr"><span class="m">04</span><div><h3>Plan for the wider CAD estate</h3><p>Of Revit, Inventor, Creo, NX and CATIA, only Creo+ and NX export natively.</p></div></div></section><!--v:start--><section id="system" class="sec hr"><div class="k">How it works</div><h2>Systems and flows</h2><figure class="dg" style="margin-left:0;margin-right:0"><div class="dk">Pipeline</div><h3>Every source tool, its route to OpenUSD and how ready it is</h3><div class="pr"><div class="prr"><div class="fn "><small>Source</small><b>Maya</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn "><small>Route</small><b>Official Autodesk USD plugin</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd ok">High</span></div><div class="prr"><div class="fn "><small>Source</small><b>3ds Max</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn "><small>Route</small><b>Official Autodesk USD plugin</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd ok">High</span></div><div class="prr"><div class="fn "><small>Source</small><b>SolidWorks</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn wn"><small>Route</small><b>Converter, piloted on one assembly</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd wn">Medium</span></div><div class="prr"><div class="fn "><small>Source</small><b>Revit · Inventor · Creo · NX · CATIA</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn ds"><small>Route</small><b>Only Creo+ and NX export natively</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bd nt">Varies</span></div></div></figure><figure class="dg" style="margin-left:0;margin-right:0"><div class="dk">Definition of good</div><h3>What every export must carry, and how the twin is checked</h3><div class="fl"><div class="fn "><small>Criteria</small><b>Export</b><div class="chips"><em>Geometry + hierarchy</em><em>Materials</em><em>Units + axis</em><em>Metadata</em></div></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn ac"><small>Format</small><b>OpenUSD stage</b></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn "><small>View</small><b>Digital twin</b><span>In the Armada console</span></div><span class="ar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="fn ok"><small>Verify</small><b>Asset list check</b><span>Model must match the site</span></div></div></figure></section><!--v:end-->
 <section id="solved" class="sec hr"><div class="k">04 · How I solved it</div><h2>From analysis to delivery</h2><table class="tbl"><thead><tr><th>Tool</th><th>OpenUSD export</th><th>Feasibility</th></tr></thead><tbody><tr><td>Maya</td><td>Official Autodesk USD plugin</td><td>High</td></tr><tr><td>3ds Max</td><td>Official Autodesk USD plugin</td><td>High</td></tr><tr><td>SolidWorks</td><td>No native export; needs a converter such as NVIDIA’s HOOPS converter or Okino PolyTrans</td><td>Medium</td></tr><tr><td>Other CAD (Revit, Inventor, Creo, NX, CATIA)</td><td>Only Creo+ and NX export natively</td><td>Varies</td></tr></tbody></table><ul><li class="li hr"><span class="m">→</span><span>I researched each tool’s current USD support and the NVIDIA Omniverse tooling available after the Launcher was retired: the Kit App Template, the HOOPS converter and the CAD connectors. I pointed to NVIDIA’s DSX Blueprint as a reference.</span></li><li class="li hr"><span class="m">→</span><span>I wrote a 7-page report covering the comparison, risks, open questions and next steps.</span></li></ul></section>
 <section id="impact" class="sec hr"><div class="k">05 · Impact</div><h2>What changed</h2><p style="font-size: 20px; line-height: 32px; color: #f2f3f5">The team has a written path from its source tools to OpenUSD, and a pilot that limits the risk before any pipeline is built.</p></section>
 </article>
