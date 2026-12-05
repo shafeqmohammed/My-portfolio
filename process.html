@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I work — Shafeq Mohammed</title>
+<meta name="description" content="Shafeq Mohammed is a design leader in Dubai who builds design teams and AI-native design practices for complex AI and enterprise products.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shafeq Mohammed — Portfolio">
+<meta property="og:description" content="Shafeq Mohammed is a design leader in Dubai who builds design teams and AI-native design practices for complex AI and enterprise products.">
+<meta property="og:image" content="assets/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&amp;family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="overview" aria-hidden="true"><span class="ov-name">Process</span><b class="ov-n">01</b> / 06</div>
+
+<header class="nav">
+<a class="logo" href="index.html">Shafeq Mohammed</a>
+<nav aria-label="Main">
+<a href="work.html">Work</a><a href="process.html">Process</a><a href="editorial.html">Writing</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+<section class="wrap pr-hero" data-ov="Process">
+<p class="eyebrow reveal"><span class="live"></span>How I work · Research to release</p>
+<h1 class="h1x reveal">From a question to <em>evidence</em>, to a decision the team can ship.</h1>
+<p class="lede left reveal">This is the toolkit I use on complex products: use cases, research plans, PRDs, usability tests and A/B tests. The artifacts below use sample content to show the method. Where a project used a method for real, it’s linked at the bottom.</p>
+</section>
+
+<section class="wrap sec" data-ov="Flow">
+<div class="sec-head reveal"><p class="eyebrow">01 — The loop</p><h2 class="h2">Five stages, each with a <em>clear output.</em></h2></div>
+<ol class="flow reveal">
+<li><span>01</span><b>Discover</b><p>Usage analytics, stakeholder and user interviews, support tickets, technical audits.</p><i>Research plan · Insight log</i></li>
+<li><span>02</span><b>Define</b><p>Model the system, map use cases and jobs, agree what success looks like.</p><i>Use cases · PRD</i></li>
+<li><span>03</span><b>Design</b><p>Flows and prototypes built on the design system, reviewed with engineering early.</p><i>Flows · Prototype</i></li>
+<li><span>04</span><b>Validate</b><p>Task-based usability tests and design reviews before anything is built.</p><i>Test script · Findings</i></li>
+<li><span>05</span><b>Measure</b><p>A/B tests and product metrics after release, fed back into the next cycle.</p><i>Experiment brief · Readout</i></li>
+</ol>
+</section>
+
+<section class="wrap sec" data-ov="Use cases">
+<div class="sec-head reveal"><p class="eyebrow">02 — Use cases</p><h2 class="h2">Start with who acts, <em>and why.</em></h2><p class="body">Before screens, I map the actors and the jobs they need done. On infrastructure products the same object, such as a GPU node, means very different things to different people.</p></div>
+<div class="doc reveal"><div class="doc-bar"><span></span><span></span><span></span><b>use-cases.md</b><em>Sample content</em></div>
+<table class="uc"><thead><tr><th>Actor</th><th>Goal</th><th>Trigger</th><th>Success looks like</th><th>Priority</th></tr></thead><tbody>
+<tr><td>Platform operator</td><td>Find why a node can’t take work</td><td>Alert or failed allocation</td><td>Cause and next step visible on one screen</td><td><s class="p1">P1</s></td></tr>
+<tr><td>Tenant admin</td><td>Give a new engineer the right access</td><td>New hire, project change</td><td>Role granted without a support ticket</td><td><s class="p1">P1</s></td></tr>
+<tr><td>ML engineer</td><td>Deploy a model as an endpoint</td><td>Model ready for testing</td><td>Endpoint live with a known cost per hour</td><td><s class="p2">P2</s></td></tr>
+<tr><td>Finance owner</td><td>Understand this month’s spend</td><td>Invoice or budget review</td><td>Spend explained by team and resource</td><td><s class="p2">P2</s></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="wrap sec" data-ov="Research">
+<div class="two reveal">
+<div><p class="eyebrow">03 — UX research</p><h2 class="h2">A plan before <em>a single interview.</em></h2><p class="body">Every study starts with the decision it should inform. The plan names the questions, the method that fits them, who we talk to and when the team gets answers.</p>
+<ul class="ticks"><li>Research questions tied to a product decision</li><li>Method chosen for the question: interviews, analytics, diary study or audit</li><li>Recruiting criteria and a realistic timeline</li><li>Findings shared as recommendations, not a deck of quotes</li></ul></div>
+<div class="doc"><div class="doc-bar"><span></span><span></span><span></span><b>research-plan.md</b><em>Sample content</em></div>
+<div class="doc-body">
+<h4>Decision to inform</h4><p>Should node diagnostics live in one view, or stay split by subsystem?</p>
+<h4>Research questions</h4><ol><li>How do operators find the cause of a blocked node today?</li><li>Which signals do they trust, and which do they double-check?</li><li>Where do hand-offs to other teams happen?</li></ol>
+<h4>Method</h4><div class="chips"><s>6 contextual interviews</s><s>Usage analytics</s><s>Support ticket review</s></div>
+<h4>Timeline</h4><div class="tl"><i style="--w:25%">Recruit</i><i style="--w:35%">Sessions</i><i style="--w:20%">Synthesis</i><i style="--w:20%">Readout</i></div>
+</div></div>
+</div>
+</section>
+
+<section class="wrap sec" data-ov="PRD">
+<div class="two rev reveal">
+<div class="doc"><div class="doc-bar"><span></span><span></span><span></span><b>PRD · Node diagnostics</b><em>Sample content</em></div>
+<div class="doc-body">
+<div class="kv"><span>Owner</span><b>Product + Design</b><span>Status</span><b><s class="st">In review</s></b><span>Release</span><b>Q2</b></div>
+<h4>Problem</h4><p>Operators open many screens to understand why a node is blocked, so incidents take longer and get escalated.</p>
+<h4>Users</h4><p>Platform operators (primary), support engineers (secondary).</p>
+<h4>Requirements</h4>
+<table class="req"><tr><td>R1</td><td>Show the blocking reason and its source check at the top of the node page</td><td><s class="p1">Must</s></td></tr><tr><td>R2</td><td>Offer the safe next action (re-run check, drain node)</td><td><s class="p1">Must</s></td></tr><tr><td>R3</td><td>Keep a provisioning history with timestamps</td><td><s class="p2">Should</s></td></tr><tr><td>R4</td><td>Link to the related alert and runbook</td><td><s class="p3">Could</s></td></tr></table>
+<h4>Success criteria</h4><p>Time to identify the cause goes down; fewer escalations per incident.</p>
+<h4>Out of scope</h4><p>Automated remediation.</p>
+</div></div>
+<div><p class="eyebrow">04 — PRD</p><h2 class="h2">Requirements the whole team <em>can argue with.</em></h2><p class="body">I write or co-write PRDs with product managers so design, engineering and business agree on the problem before the solution. Requirements are prioritised, testable and tied to success criteria.</p>
+<ul class="ticks"><li>Problem and users stated in plain words</li><li>Must, Should, Could, so trade-offs are explicit</li><li>Success criteria we can measure after launch</li><li>Out of scope written down, to protect the timeline</li></ul></div>
+</div>
+</section>
+
+<section class="wrap sec" data-ov="Usability">
+<div class="sec-head reveal"><p class="eyebrow">05 — Usability testing</p><h2 class="h2">Watch people use it, <em>then fix what hurts.</em></h2><p class="body">Task-based sessions with five to eight participants per round find most of the serious problems. Each issue gets a severity so the team fixes the right things first.</p></div>
+<div class="ut reveal">
+<div class="doc"><div class="doc-bar"><span></span><span></span><span></span><b>test-script.md</b><em>Sample content</em></div>
+<div class="doc-body"><h4>Scenario</h4><p>“A customer says their training job is stuck. Find out why, and what you’d do next.”</p>
+<h4>Tasks</h4><ol><li>Find the node the job is running on</li><li>Identify why new work can’t be scheduled</li><li>Choose the safest next action</li></ol>
+<h4>Measures</h4><div class="chips"><s>Task success</s><s>Time on task</s><s>Errors</s><s>Confidence 1–7</s></div></div></div>
+<div class="doc"><div class="doc-bar"><span></span><span></span><span></span><b>Task success by round</b><em>Sample data</em></div>
+<div class="doc-body"><div class="bars">
+<div><span>Task 1</span><i><b style="--a:83%;--b:100%"></b></i></div>
+<div><span>Task 2</span><i><b style="--a:33%;--b:83%"></b></i></div>
+<div><span>Task 3</span><i><b style="--a:50%;--b:83%"></b></i></div>
+</div><p class="legend"><s class="la"></s>Round 1 <s class="lb"></s>Round 2, after fixes</p>
+<h4>Top findings</h4>
+<ul class="find"><li><s class="sev c">Critical</s>Blocking reason hidden under a tab</li><li><s class="sev h">High</s>“Drain” read as “delete”</li><li><s class="sev m">Medium</s>Timestamps lacked time zone</li></ul></div></div>
+</div>
+</section>
+
+<section class="wrap sec" data-ov="A/B testing">
+<div class="sec-head reveal"><p class="eyebrow">06 — A/B testing</p><h2 class="h2">Let real usage <em>settle the debate.</em></h2><p class="body">When two good designs compete and traffic allows, I write an experiment brief with a hypothesis, one primary metric, guardrails and the sample size needed before we look at results.</p></div>
+<div class="ab reveal">
+<div class="variant"><p class="tag">Variant A · control</p><div class="mock"><i class="ln w70"></i><i class="ln w40"></i><div class="opts"><i></i><i></i><i></i></div><i class="ln w55"></i><span class="cta">Continue</span></div><p>Pick GPU type from a list, cost shown on the summary step.</p></div>
+<div class="variant b"><p class="tag">Variant B · test</p><div class="mock"><i class="ln w70"></i><i class="ln w40"></i><div class="opts cards"><i><u></u></i><i><u></u></i><i><u></u></i></div><i class="ln w55"></i><span class="cta">Continue</span></div><p>GPU options as cards with price per hour and availability inline.</p></div>
+<div class="doc brief"><div class="doc-bar"><span></span><span></span><span></span><b>experiment-brief.md</b><em>Sample content</em></div>
+<div class="doc-body"><h4>Hypothesis</h4><p>Showing price and availability on each option will help people pick a GPU type without going back.</p>
+<div class="kv"><span>Primary metric</span><b>Endpoint creation completed</b><span>Guardrails</span><b>Support tickets, cost overruns</b><span>Split</span><b>50 / 50</b><span>Stop rule</span><b>Planned sample reached</b></div>
+<svg viewBox="0 0 300 110" class="abchart" aria-label="Sample conversion chart"><line x1="0" y1="100" x2="300" y2="100"/><path class="a" d="M0 80 C60 70 120 66 180 62 S260 58 300 56"/><path class="b" d="M0 80 C60 60 120 48 180 40 S260 34 300 30"/><text x="300" y="52" text-anchor="end">A</text><text x="300" y="26" text-anchor="end">B</text></svg>
+<p class="legend">Sample data, shown to illustrate a readout.</p></div></div>
+</div>
+</section>
+
+<section class="wrap sec" data-ov="In practice">
+<div class="sec-head reveal"><p class="eyebrow">07 — In my projects</p><h2 class="h2">Where these methods <em>show up.</em></h2></div>
+<div class="more-list reveal">
+<a href="work/fleet-operations.html"><span>01</span><b>Usage analytics set the priorities</b><i>Connectivity Module</i><em>→</em></a>
+<a href="work/digital-twin-openusd.html"><span>02</span><b>Technical research and a recommendation</b><i>Leviathan → OpenUSD</i><em>→</em></a>
+<a href="work/sovereign-ai.html"><span>03</span><b>Six icon options tested against status chips</b><i>Sovereign AI Grid</i><em>→</em></a>
+<a href="work/design-tokens.html"><span>04</span><b>A usability study of the design system, prepared</b><i>Design system</i><em>→</em></a>
+<a href="work/ai-design-systems.html"><span>05</span><b>An agent that reviews designs for usability</b><i>AI-native practice</i><em>→</em></a>
+</div>
+</section>
+
+<section class="finale" data-ov="Contact">
+<p class="eyebrow">Next</p>
+<a class="giant" href="contact.html">Let’s talk about <em>your product.</em></a>
+<div class="cta-row"><a class="btn" href="contact.html">Send a message</a><a class="btn ghost" href="work.html">See the work</a></div>
+</section>
+</main>
+
+<footer class="foot wrap"><span>© 2026 Shafeq Mohammed · Dubai, UAE</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="editorial.html">Editorial</a><a href="book.html">Book</a><a href="https://www.linkedin.com/in/shafeq-mohammed-88122023/" rel="me noopener" target="_blank">LinkedIn</a></nav></footer>
+</body>
+</html>
