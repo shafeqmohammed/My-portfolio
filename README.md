@@ -9,7 +9,7 @@ A fast, static portfolio site built from the "Shafeq — Portfolio" design canva
 ├── index.html                 Home
 ├── work.html                  Work index (with working filters)
 ├── work/
-│   ├── bridge.html            Case study: Bridge, GPU as a Service
+│   ├── gpu-cloud.html         Case study: GPU Cloud, GPU as a Service
 │   ├── sovereign-ai.html      Case study: Sovereign AI / Azure Local
 │   ├── fleet-operations.html  Case study: Satellite fleet operations
 │   ├── nathan-digital.html    Case study: Building the design function
